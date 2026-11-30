@@ -364,7 +364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7563002947719562031
 RectTransform:
   m_ObjectHideFlags: 0
@@ -493,11 +493,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304991b2de2d9c5458450a16b42f5c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialoguePanel: {fileID: 2902293336196543176}
+  dialoguePanel: {fileID: 4771394492630884364}
   interactNameText: {fileID: 1829666662735073849}
   interactTextText: {fileID: 4980219405604922517}
   HUD: {fileID: 0}
   Inventory: {fileID: 0}
+  InteractCheck: {fileID: 0}
+  Interactor: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &7746459186141600549
 GameObject:
   m_ObjectHideFlags: 0

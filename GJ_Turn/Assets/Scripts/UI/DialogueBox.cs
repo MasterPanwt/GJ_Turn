@@ -19,7 +19,7 @@ public class DialogueBox : MonoBehaviour
     public GameObject Inventory;
     public GameObject InteractCheck;
     public GameObject Interactor;
-    public Rigidbody2D rbPlayer ;
+    public GameObject player ;
 
     // 是否正在对话
     private bool isDialogue = false;
@@ -81,7 +81,7 @@ public class DialogueBox : MonoBehaviour
         Debug.Log("开始对话");
         isDialogue = true;
         dialoguePanel.SetActive(true);
-        rbPlayer.constraints = RigidbodyConstraints2D.FreezeAll;
+        player.GetComponent<PlayerController>().canMove = false;
         InteractCheck.SetActive(false);
         Interactor.SetActive(false);
         HUD.SetActive(false);
@@ -92,7 +92,7 @@ public class DialogueBox : MonoBehaviour
         Debug.Log("结束对话");
         isDialogue = false;
         dialoguePanel.SetActive(false);
-        rbPlayer.constraints = RigidbodyConstraints2D.None;
+        player.GetComponent<PlayerController>().canMove = true;
         InteractCheck.SetActive(true);
         Interactor.SetActive(true);
         HUD.SetActive(true);
