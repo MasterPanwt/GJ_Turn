@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public class SwitchInteractable : MonoBehaviour, IInteractable
+{
+    [SerializeField]private float duck = 0.1f;//黑暗度
+    [SerializeField] private float bright = 1f;//明亮度
+    public bool isLightOn = true;
+    public Light2D globalLight;
+    public Collider2D Collider { get; private set; }
+    
+    //初始化
+    public void Awake()
+    {
+        gameObject.layer = LayerMask.NameToLayer("Interactable");
+
+        Collider = GetComponent<Collider2D>();
+        if (Collider == null) { Debug.LogWarning($"{name}碰撞体", this); }
+
+        globalLight = GetComponentInChildren<Light2D>();
+        if (globalLight == null) { Debug.LogWarning("没有找到全局光照"); }
+    }
+
+    public void Interact(PlayerInteractor player)
+    {
+        //循环开关灯
+        if(isLightOn)
+        {
+            globalLight.intensity = duck;
+            isLightOn = false;
+        }
+        else
+        {
+            globalLight.intensity = bright;
+            isLightOn= true;
+        }
+    }
+}
