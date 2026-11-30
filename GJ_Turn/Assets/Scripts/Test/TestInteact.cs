@@ -14,9 +14,6 @@ public class TestInteact : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            interactable.Interact(player.GetComponent<PlayerInteractor>());
-        }
+        
     }
 }
