@@ -43,3 +43,4 @@ public class TestInteractable : MonoBehaviour, IInteractable
     }
 
 }
+
