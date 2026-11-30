@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
 
     public float moveSpeed = 4f;
     public Direction playerDirection { get; private set; }
+    public bool canMove = true;
     public bool isFlashOn = false;
     private int batteryCnt = 100;  // Only for testing
     private float dazzleTimer = 0f;
@@ -58,9 +59,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-        anim.SetInteger("Horizontal", (int)Input.GetAxisRaw("Horizontal"));
-        anim.SetInteger("Vertical", (int)Input.GetAxisRaw("Vertical"));
+        moveInput = canMove ? new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized : Vector2.zero;
+        anim.SetInteger("Horizontal", canMove ? (int)Input.GetAxisRaw("Horizontal") : 0);
+        anim.SetInteger("Vertical", canMove ? (int)Input.GetAxisRaw("Vertical") : 0);
         // 为方便Mirror检测，此处PlayerDirection均为实际方向的相反值
         if (anim.GetCurrentAnimatorStateInfo(0).IsName("Front"))
         {
