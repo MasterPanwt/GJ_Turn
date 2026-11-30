@@ -1,14 +1,17 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 public class ScreenEffectManager : MonoBehaviour
 {
     public static ScreenEffectManager Instance { get; private set; }
     [SerializeField] private FullScreenPassRendererFeature fullscreenFeatureEffect;
     [SerializeField] private FullScreenPassRendererFeature fullscreenFeaturePosition;
+    [SerializeField] private TextMeshProUGUI text;
     private Material matEffect;
     private Material matPosition;
     private static readonly int colorID = Shader.PropertyToID("_Color");
@@ -39,6 +42,8 @@ public class ScreenEffectManager : MonoBehaviour
         SetEdgeIntensity(0.12f);
         SetEdgeColor(Color.white);
         SetShakeOffset(new Vector2(0f, 0f));
+        SetText("AnoSaki");
+        SetTextAlpha(0f);
     }
 
     private void OnDestroy()
@@ -79,6 +84,16 @@ public class ScreenEffectManager : MonoBehaviour
         matPosition.SetVector(shakeOffsetID, val);
     }
 
+    public void SetText(string val)
+    {
+        text.text = val;
+    }
+
+    public void SetTextAlpha(float val)
+    {
+        text.color = new Color(1f, 1f, 1f, val);
+    }
+
     private IEnumerator FadeTransRoutine(float to, float duration)
     {
         float start = matEffect.GetFloat(fadeID), timer = 0f;
@@ -115,6 +130,29 @@ public class ScreenEffectManager : MonoBehaviour
         SetShakeOffset(new Vector2(0f, 0f));
     }
 
+    private IEnumerator TextAlphaTransRoutine(float to, float duration)
+    {
+        float start = text.color.a, timer = 0f;
+        while (timer <= duration)
+        {
+            SetTextAlpha(Mathf.Lerp(start, to, timer / duration));
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        SetTextAlpha(to);
+    }
+
+    private IEnumerator BlackscreenTextRoutine(string val, float screenInTime, float textInTime, float duration, float textOutTime, float screenOutTime)
+    {
+        SetText(val);
+        SetColor(Color.black);
+        yield return FadeTransRoutine(1f, screenInTime);
+        yield return TextAlphaTransRoutine(1f, textInTime);
+        yield return new WaitForSeconds(duration);
+        yield return TextAlphaTransRoutine(0f, textOutTime);
+        yield return FadeTransRoutine(0f, screenOutTime);
+    }
+
     public void ScreenFadeTrans(Color col, float to, float duration)
     {
         SetColor(col);
@@ -129,5 +167,15 @@ public class ScreenEffectManager : MonoBehaviour
     public void ScreenShake(float intensity, float interval, float duration)
     {
         StartCoroutine(ScreenShakeRoutine(intensity, interval, duration));
+    }
+
+    public void TextAlphaTrans(float to, float duration)
+    {
+        StartCoroutine(TextAlphaTransRoutine(to, duration));
+    }
+
+    public void BlackscreenText(string val, float screenInTime, float textInTime, float duration, float textOutTime, float screenOutTime)
+    {
+        StartCoroutine(BlackscreenTextRoutine(val, screenInTime, textInTime, duration, textOutTime, screenOutTime));
     }
 }
