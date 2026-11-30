@@ -18,28 +18,43 @@ public class ItemInBackPack : MonoBehaviour
 
     public GameObject submitBotton;
 
-    [HideInInspector]
-    public bool isSubmitting ;
+
 
     void Awake()
     {
-        isSubmitting = false;
-
         itemName = this.name;
         
         sprite = gameObject.GetComponent<Image>().sprite;
     }
 
-    
-    
+    //提交物品执行流程
 
-    
-    //1. 无法使用  2. 进行对应交互
+    //1. 遇到需要提交物品的交互
+    //2. 点击交互 在交互脚本内
 
-    //否：点击弹出介绍面板
+    //3. 交互显示背包界面，弹出提交页面 在交互函数里写+
+
+    //4.点击提交 在提交按钮脚本
+
+    //5.是否确认提交 在提交按钮
+
+    //5.1 是 执行判断语句
+
+    //5.2 否 返回背包界面重新选择 
+
+    //6 判断是否正确  传入对应名字
+    public void setSubmitObject()    
+    {
+        SubmitBotton.Instance.submitObjectName = this.name;
+    }
+    //6.1 是 执行交互  根据返回类型执行
+
+    //6.2 否 弹出“好像没什么作用”的弹窗
+
+    //点击弹出介绍面板
     public void OpenIntroPanal()
     {
-        if(isSubmitting)//判断是不是需要用的时候打开
+        if(BackPackManager.Instance.isSubmitting)//判断是不是需要用的时候打开
         {
             submitBotton.SetActive(true);//是： 弹出是否确实使用
         }
@@ -57,6 +72,7 @@ public class ItemInBackPack : MonoBehaviour
         {
             Debug.Log("这个格子是空");
         }
-        
+        setSubmitObject(); //设置了交互的物体
     }
+
 }
