@@ -7,6 +7,10 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
 {
     [SerializeField]private float duck = 0.1f;//黑暗度
     [SerializeField] private float bright = 1f;//明亮度
+
+    public AudioSourcePool audioPool;//音效
+    [SerializeField] AudioClip clipOpen;
+    [SerializeField] AudioClip clipClose;
     public bool isLightOn = true;
     public Light2D globalLight;
     public Collider2D Collider { get; private set; }
@@ -22,17 +26,22 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
         globalLight = GetComponentInChildren<Light2D>();
         if (globalLight == null) { Debug.LogWarning("没有找到全局光照"); }
     }
-
+    public void Start()
+    {
+        audioPool = FindFirstObjectByType<AudioSourcePool>();
+    }
     public void Interact(PlayerInteractor player)
     {
         //循环开关灯
         if(isLightOn)
         {
+            audioPool.PlaySound(clipOpen, AudioSourcePool.SfxId.DoorOpen);
             globalLight.intensity = duck;
             isLightOn = false;
         }
         else
         {
+            audioPool.PlaySound(clipClose, AudioSourcePool.SfxId.DoorLocked);
             globalLight.intensity = bright;
             isLightOn= true;
         }

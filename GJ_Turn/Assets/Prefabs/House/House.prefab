@@ -1407,7 +1407,8 @@ GameObject:
   - component: {fileID: 8500229746348772636}
   - component: {fileID: 3977723402043223315}
   - component: {fileID: 7409768747529900702}
-  m_Layer: 6
+  - component: {fileID: 373297804263303580}
+  m_Layer: 0
   m_Name: notebook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1423,7 +1424,7 @@ Transform:
   m_GameObject: {fileID: 2660521587092837927}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.119, y: -0.108, z: 0}
+  m_LocalPosition: {x: 1.086, y: -0.117, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1513,7 +1514,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.10220295, y: -0.06105742}
+  m_Offset: {x: 0.03579086, y: -0.038689137}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1524,7 +1525,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.5081266, y: 1.5795553}
+  m_Size: {x: 1.3753024, y: 1.5348186}
   m_EdgeRadius: 0
 --- !u!114 &7409768747529900702
 MonoBehaviour:
@@ -1538,6 +1539,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ec6f65730e466144b1f4a6e1c86ace0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &373297804263303580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2660521587092837927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23e308f7652ca99459ddecdddc47e824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fullduration: 1.2
+  progress: 0
 --- !u!1 &2757611741888795786
 GameObject:
   m_ObjectHideFlags: 0
@@ -5261,7 +5276,7 @@ GameObject:
   - component: {fileID: 6947277366196910701}
   - component: {fileID: 8932052104430059691}
   - component: {fileID: 5368499660889952292}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Desk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8566,7 +8581,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: 42874
+  m_InstanceId: -1728
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
