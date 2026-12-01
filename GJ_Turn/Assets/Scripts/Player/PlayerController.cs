@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PlayerController : MonoBehaviour
 
     public float moveSpeed = 4f;
     public Direction playerDirection { get; private set; }
+    public bool isDead { get; private set; } = false;
     public bool canMove = true;
     public bool isFlashOn = false;
     private int batteryCnt = 100;  // Only for testing
@@ -183,5 +185,14 @@ public class PlayerController : MonoBehaviour
             yield return null;
         }
         flash.volumeIntensity = 0f;
+    }
+
+    public void PlayerDie()
+    {
+        isDead = true;
+        canMove = false;
+        // PlayDeathSFX
+        SceneLoader.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
+        ScreenEffectManager.Instance.BlackscreenText("", 1f, 0f, 0f, 0f, 1f);
     }
 }

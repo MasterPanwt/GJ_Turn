@@ -11,6 +11,11 @@ public class BedInteractable : MonoBehaviour, IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
-        Debug.Log("Interacted with bed");//占位脚本
+        PlayerController pc = player.GetComponentInParent<PlayerController>();
+        PlayerFadeController pfc = player.GetComponentInParent<PlayerFadeController>();
+        if (pfc.fadeNum > 50)
+        {
+            pc.PlayerDie();
+        }
     }
 }

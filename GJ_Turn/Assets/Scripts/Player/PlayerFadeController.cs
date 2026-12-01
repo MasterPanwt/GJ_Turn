@@ -8,6 +8,7 @@ public class PlayerFadeController : MonoBehaviour
     private float fadeProgress = 0f;
     private SpriteRenderer sr;
     private CapsuleCollider2D cc;
+    private PlayerController pc;
     private PlayerInteractor pi;
     private readonly List<FadeController> fadeControllers = new List<FadeController>();
 
@@ -15,6 +16,7 @@ public class PlayerFadeController : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         cc = GetComponent<CapsuleCollider2D>();
+        pc = GetComponent<PlayerController>();
         pi = GetComponentInChildren<PlayerInteractor>();
     }
 
@@ -54,7 +56,10 @@ public class PlayerFadeController : MonoBehaviour
         }
         else
         {
-            Debug.Log("FadeNum greater than 100!");
+            if (!pc.isDead)
+            {
+                pc.PlayerDie();
+            }
         }
     }
 

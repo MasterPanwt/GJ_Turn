@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
@@ -96,6 +97,11 @@ public class ScreenEffectManager : MonoBehaviour
 
     private IEnumerator FadeTransRoutine(float to, float duration)
     {
+        if (duration <= 0f)
+        {
+            SetFade(to);
+            yield break;
+        }
         float start = matEffect.GetFloat(fadeID), timer = 0f;
         while (timer <= duration)
         {
@@ -109,12 +115,28 @@ public class ScreenEffectManager : MonoBehaviour
     private IEnumerator ScreenFlashRoutine(float inTime, float outTime)
     {
         SetColor(Color.white);
-        yield return FadeTransRoutine(1f, inTime);
+        if (inTime <= 0f)
+        {
+            SetFade(1f);
+        }
+        else
+        {
+            yield return FadeTransRoutine(1f, inTime);
+        }
+        if (outTime <= 0f)
+        {
+            SetFade(0f);
+            yield break;
+        }
         yield return FadeTransRoutine(0f, outTime);
     }
 
     private IEnumerator ScreenShakeRoutine(float intensity, float interval, float duration)
     {
+        if (duration <= 0f)
+        {
+            yield break;
+        }
         float timer = 0f, intervalTimer = 0f;
         while (timer <= duration)
         {
@@ -132,6 +154,11 @@ public class ScreenEffectManager : MonoBehaviour
 
     private IEnumerator TextAlphaTransRoutine(float to, float duration)
     {
+        if (duration <= 0f)
+        {
+            SetTextAlpha(to);
+            yield break;
+        }
         float start = text.color.a, timer = 0f;
         while (timer <= duration)
         {
@@ -146,10 +173,39 @@ public class ScreenEffectManager : MonoBehaviour
     {
         SetText(val);
         SetColor(Color.black);
-        yield return FadeTransRoutine(1f, screenInTime);
-        yield return TextAlphaTransRoutine(1f, textInTime);
-        yield return new WaitForSeconds(duration);
-        yield return TextAlphaTransRoutine(0f, textOutTime);
+        if (screenInTime <= 0f)
+        {
+            SetFade(1f);
+        }
+        else
+        {
+            yield return FadeTransRoutine(1f, screenInTime);
+        }
+        if (textInTime <= 0f)
+        {
+            SetTextAlpha(1f);
+        }
+        else
+        {
+            yield return TextAlphaTransRoutine(1f, textInTime);
+        }
+        if (duration > 0f)
+        {
+            yield return new WaitForSeconds(duration);
+        }
+        if (textOutTime <= 0f)
+        {
+            SetTextAlpha(0f);
+        }
+        else
+        {
+            yield return TextAlphaTransRoutine(0f, textOutTime);
+        }
+        if (screenOutTime <= 0f)
+        {
+            SetFade(0f);
+            yield break;
+        }
         yield return FadeTransRoutine(0f, screenOutTime);
     }
 
