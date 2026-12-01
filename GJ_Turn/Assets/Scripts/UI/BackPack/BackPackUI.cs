@@ -68,8 +68,8 @@ public class BackPackUI : MonoBehaviour
         Destroy(gameObjectItem);
     }
 
-    //半成品
-    private void SwapItem()
+    //重新排序
+    public void SwapItem()
     {
         for (int i = 0 ; i < 5 ; i ++)
         {

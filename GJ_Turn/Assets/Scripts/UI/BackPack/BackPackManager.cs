@@ -78,12 +78,4 @@ public class BackPackManager : MonoBehaviour
         OpenBackPack();  //打开背包
     }
 
-    public void SubmitItems(string[] _checkNames , Action _action , int n )
-    {
-        for(int i = 0 ; i < n ; i ++)
-        {
-            Debug.Log("要对比的物体是" + _checkNames[i]);
-            
-        }
-    }
 }

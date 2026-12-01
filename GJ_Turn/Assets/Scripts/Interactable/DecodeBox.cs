@@ -9,51 +9,91 @@ using UnityEngine;
 			- 黑屏+中间显示”解了一段时间谜题“->
 			- 钥匙出现在谜题盒处，谜题盒消失。（钥匙可拾取）
 */
+
 public class DecodeBox : MonoBehaviour, IInteractable
 {
+
     public Collider2D Collider { get; private set; }
-    public void Awake()
+
+    private int n ;
+
+    public GameObject key;
+    private void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
+        key.SetActive(false);
+        n = 0;
     }
     public void Interact(PlayerInteractor player)
     {
-        BackPackManager.Instance.SubmitItem("钥匙1" , Test);
+        SubmitBotton.Instance.isSubmitOBJs = true ; //将提交状态设置为多物品模式，再最后一个函数记得设置回去
+        switch(n)
+        {
+            case 0 :
+            BackPackManager.Instance.SubmitItem("钥匙" , Decode1);
+            break;
+            case 1 :
+            BackPackManager.Instance.SubmitItem("钥匙" , Decode2);
+            break;
+            case 2 :
+            BackPackManager.Instance.SubmitItem("钥匙" , decode3);
+            break;
+        }
+    }
+    private void Decode1() 
+    {
+        BackPackManager.Instance.SubmitItem("钥匙" , Decode2);
+        n ++;
+        StartCoroutine(InteractCoroutine1());
+    }
+    private void Decode2() 
+    {
+        BackPackManager.Instance.SubmitItem("钥匙" , decode3);
+        n ++;
         
+        StartCoroutine(InteractCoroutine2());
     }
-    public void Test() 
+    private void decode3() 
     {
-        BackPackManager.Instance.SubmitItem("钥匙2" , Test1);
-        Debug.Log("测试一触发");
-        //StartCoroutine(InteractCoroutine());
-        
+        StartCoroutine(InteractCoroutine3());
+        n ++;
+        SubmitBotton.Instance.isSubmitOBJs = false ; //提交状态设置回去
     }
-    public void Test1() 
+    private IEnumerator InteractCoroutine1()
     {
-        BackPackManager.Instance.SubmitItem("钥匙3" , Test2);
-        //StartCoroutine(InteractCoroutine());
-        Debug.Log("测试二触发");
-
-        
-    }
-    public void Test2() 
-    {
-        Debug.Log("测试三触发");
-        gameObject.SetActive(false);
-    }
-    private IEnumerator InteractCoroutine()
-    {
-        Debug.Log("触发接口了");
-        string s1 = "物品名：钥匙";
-        string s2 = "物品名：门";
-        string s3 = "这个可以用来开门";
-        string s4 = "这个可以需要用钥匙打开";
-        string[] strings1 = {s1,s2};
-        string[] strings2 = {s3,s4};
+        string s1 = "门";
+        string s3 = "你使用了第一把钥匙";
+        string[] strings1 = {s1};
+        string[] strings2 = {s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
-        //this.gameObject.SetActive(false);
+    }
+    private IEnumerator InteractCoroutine2()
+    {
+        string s1 = "门";
+        string s3 = "你使用了第二把钥匙";
+        string[] strings1 = {s1};
+        string[] strings2 = {s3};
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+        );
+    }
+    private IEnumerator InteractCoroutine3()
+    {
+        string s1 = "门";
+        string s3 = "你使用了第三把钥匙";
+        string[] strings1 = {s1};
+        string[] strings2 = {s3};
+
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+        );
+
+        ScreenEffectManager.Instance.BlackscreenText("解了一会密", 1, 2 , 1, 3, 4);
+
+        gameObject.SetActive(false);
+        key.SetActive(true);
     }
 }
