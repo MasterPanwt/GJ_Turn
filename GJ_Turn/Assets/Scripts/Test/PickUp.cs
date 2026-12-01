@@ -29,6 +29,6 @@ public class PickUp : MonoBehaviour , IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
-        BackPackUI.Instance.SetItem(this.gameObject); //包含Destroy(gameObject);
+        BackPackUI.Instance.SetItem(this.gameObject , false); //包含Destroy(gameObject);
     }
 }
