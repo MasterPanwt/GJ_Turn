@@ -18,6 +18,9 @@ public class ItemInBackPack : MonoBehaviour
 
     public GameObject submitBotton;
 
+    public bool canDestory = true;
+
+
 
 
     void Awake()
@@ -46,6 +49,7 @@ public class ItemInBackPack : MonoBehaviour
     public void setSubmitObject()    
     {
         SubmitBotton.Instance.submitObjectName = this.name;
+        SubmitBotton.Instance.SubmitOBJ = this;
     }
     //6.1 是 执行交互  根据返回类型执行
 
@@ -74,6 +78,21 @@ public class ItemInBackPack : MonoBehaviour
             Debug.Log("这个格子是空");
         }
         setSubmitObject(); //设置了交互的物体
+    }
+
+    public void OutBackPack()
+    {
+        if(canDestory)
+        {
+            itemName = "GameObjectImage"; //将其名字设置为默认
+            name = itemName;
+        
+            gameObject.GetComponent<Image>().sprite = null; //移除图片
+            sprite = null;
+
+            BackPackUI.Instance.SwapItem();
+        }
+        
     }
 
 }

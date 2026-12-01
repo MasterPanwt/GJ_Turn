@@ -31,7 +31,10 @@ public class SubmitBotton : MonoBehaviour
 
     public TMP_Text errorOBJ_Text;
 
-    bool isSubmitOBJs = false; //是否要上交多个物品
+    public bool isSubmitOBJs = false; //是否要上交多个物品
+
+
+    public ItemInBackPack SubmitOBJ;
 
     public void OpenSubmitPanal()  //打开确认页面
     {
@@ -47,7 +50,14 @@ public class SubmitBotton : MonoBehaviour
         if(CheckSubmit())
         {
             onConfirm.Invoke();
-            //BackPackManager.Instance.CloseBackPack();
+            if(!isSubmitOBJs)
+            {
+
+                BackPackManager.Instance.CloseBackPack();
+            }
+            SubmitOBJ.OutBackPack();
+
+            
         }
         else
         {

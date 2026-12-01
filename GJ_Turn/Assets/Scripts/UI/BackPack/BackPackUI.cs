@@ -21,22 +21,11 @@ public class BackPackUI : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
-    //public Item Item; //测试用物体后面会加上交互系统
-
-
     void Start()
     {
         SwapItem();
-        //this.gameObject.SetActive(false);
-        
-        //SetItem(Item); //测试用函数
     }
 
-    void Update()
-    {
-        
-    }
 
     //遍历位置然后找到空位(测试成功)
     private GameObject GetIcon()
@@ -52,8 +41,8 @@ public class BackPackUI : MonoBehaviour
         return backPackItems[0];
     }
     //将物品信息填入空位，结合交互函数实现(测试成功)
-    //填入有物品名，介绍，图片
-    public void SetItem(GameObject gameObjectItem) //将前者（空格）中填入后者的数据
+    //填入有物品名，介绍，图片,默认是背包里物品是一次性的
+    public void SetItem(GameObject gameObjectItem , bool _canDestory = true) //将前者（空格）中填入后者的数据
     {
         Item item = gameObjectItem.GetComponent<Item>();
         GameObject back = GetIcon(); //获取空格
@@ -62,14 +51,15 @@ public class BackPackUI : MonoBehaviour
         myBackPackItem.sprite = item.sprite; 
         myBackPackItem.data = item.Data;
         myBackPackItem.name = item.name;
+        myBackPackItem.canDestory = _canDestory;
         //将空格的图片换成物品的
         back.GetComponent<Image>().sprite = item.sprite;
         //删除该物品
         Destroy(gameObjectItem);
     }
 
-    //半成品
-    private void SwapItem()
+    //重新排序
+    public void SwapItem()
     {
         for (int i = 0 ; i < 5 ; i ++)
         {
