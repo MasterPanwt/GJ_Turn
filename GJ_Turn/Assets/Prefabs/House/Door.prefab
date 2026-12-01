@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9043833863330467686}
   m_Layer: 0
   m_Name: Open
-  m_TagString: Untagged
+  m_TagString: Open
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 2543883122158819203}
   m_Layer: 0
   m_Name: Close
-  m_TagString: Untagged
+  m_TagString: Close
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -194,7 +194,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8039971202351588691}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.6128564, y: -8.321401, z: -0.08119302}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -260,3 +260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a58b648fc4c8c5345814d229da6f703b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioPool: {fileID: 0}
+  clipOpen: {fileID: 8300000, guid: 16b4e35e50b5ec44b82f5deb66cbc0b7, type: 3}
+  clipClose: {fileID: 8300000, guid: 3415f8c9fe4309b4c928c2354b239d39, type: 3}

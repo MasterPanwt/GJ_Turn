@@ -8566,7 +8566,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -1690
+  m_InstanceId: 42874
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -30094,25 +30094,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4272129926499919774}
     m_Modifications:
-    - target: {fileID: 2543883122158819203, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
-      propertyPath: m_SortingOrder
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3512250146429700555, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
-      propertyPath: m_TagString
-      value: Open
-      objectReference: {fileID: 0}
-    - target: {fileID: 8001902958150287429, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
-      propertyPath: m_TagString
-      value: Close
-      objectReference: {fileID: 0}
     - target: {fileID: 8039971202351588691, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
       propertyPath: m_Name
       value: Door
-      objectReference: {fileID: 0}
-    - target: {fileID: 8039971202351588691, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8326497283014218296, guid: d5e115fc52eb10f43aecb96f76875da4, type: 3}
       propertyPath: m_LocalPosition.x
