@@ -38,7 +38,7 @@ public class SceneLoader : MonoBehaviour
         //保存所有持久化数据
 
         //淡出场景
-        yield return StartCoroutine(ScreenFader.Instance.FadeSceneOut());
+        yield return StartCoroutine(ScreenFader.Instance.FadeSceneOut()); 
 
         //异步加载新场景
         yield return SceneManager.LoadSceneAsync(newSceneName); //新方法
