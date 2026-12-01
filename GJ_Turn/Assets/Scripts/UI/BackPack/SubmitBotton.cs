@@ -31,6 +31,8 @@ public class SubmitBotton : MonoBehaviour
 
     public TMP_Text errorOBJ_Text;
 
+    bool isSubmitOBJs = false; //是否要上交多个物品
+
     public void OpenSubmitPanal()  //打开确认页面
     {
         SubmitPanel.SetActive(true);
@@ -45,7 +47,7 @@ public class SubmitBotton : MonoBehaviour
         if(CheckSubmit())
         {
             onConfirm.Invoke();
-            BackPackManager.Instance.CloseBackPack();
+            //BackPackManager.Instance.CloseBackPack();
         }
         else
         {
@@ -64,7 +66,7 @@ public class SubmitBotton : MonoBehaviour
 
     public bool CheckSubmit()
     {
-        Debug.Log(checkName + "和" + submitObjectName);
+        Debug.Log("检查" + checkName + "和" + submitObjectName + "是否匹配");
         if(checkName == submitObjectName)
         {
             Debug.Log("这两个物体相同");

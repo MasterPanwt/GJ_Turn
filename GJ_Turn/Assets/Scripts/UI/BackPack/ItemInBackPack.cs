@@ -56,6 +56,7 @@ public class ItemInBackPack : MonoBehaviour
     {
         if(BackPackManager.Instance.isSubmitting)//判断是不是需要用的时候打开
         {
+            SubmitBotton.Instance.submitObjectName = this.name;
             submitBotton.SetActive(true);//是： 弹出是否确实使用
         }
         else
