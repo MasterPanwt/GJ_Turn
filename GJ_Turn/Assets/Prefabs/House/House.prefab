@@ -8581,7 +8581,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -1728
+  m_InstanceId: -1414
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -29648,6 +29648,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   duck: 0
   bright: 0.8
+  audioPool: {fileID: 0}
+  clipOpen: {fileID: 8300000, guid: 5634ce38d0c669e478e6397be3707e65, type: 3}
+  clipClose: {fileID: 8300000, guid: ad502da378b7fb24888fb43d60b5909a, type: 3}
   isLightOn: 1
   globalLight: {fileID: 0}
 --- !u!61 &4182463134397190068
