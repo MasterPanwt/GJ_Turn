@@ -35,6 +35,7 @@ public class DoorEnemyController : MonoBehaviour
 
     private void OnDisable()
     {
+        doorInteractable.isLocked = false;
         if (playerController != null)
         {
             playerController.onDazzle.AddListener(CheckDazzle);
