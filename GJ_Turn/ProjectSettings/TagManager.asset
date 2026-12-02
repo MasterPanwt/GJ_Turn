@@ -8,6 +8,7 @@ TagManager:
   - Close
   - SpecialFadeObject
   - GlobalLight
+  - Enermy
   layers:
   - Default
   - TransparentFX

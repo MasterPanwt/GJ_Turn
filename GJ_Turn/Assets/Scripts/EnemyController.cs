@@ -48,6 +48,5 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
-        Destroy(gameObject);
     }
 }
