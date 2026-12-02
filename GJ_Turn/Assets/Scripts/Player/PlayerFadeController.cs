@@ -10,6 +10,10 @@ public class PlayerFadeController : MonoBehaviour
     private CapsuleCollider2D cc;
     private PlayerController pc;
     private PlayerInteractor pi;
+    private XuHuaZhiUI ui;
+    private SettingBGM tinnitusPlayer;
+    private AudioSource tinnitusSource;
+    public AudioClip tinnitusClip;
     private readonly List<FadeController> fadeControllers = new List<FadeController>();
 
     private void Start()
@@ -18,6 +22,10 @@ public class PlayerFadeController : MonoBehaviour
         cc = GetComponent<CapsuleCollider2D>();
         pc = GetComponent<PlayerController>();
         pi = GetComponentInChildren<PlayerInteractor>();
+        ui = FindAnyObjectByType<XuHuaZhiUI>();
+        tinnitusPlayer = GetComponentInChildren<SettingBGM>();
+        tinnitusSource = GetComponentInChildren<AudioSource>();
+        tinnitusPlayer.PlaySound(tinnitusClip);
     }
 
     private void Update()
@@ -35,6 +43,10 @@ public class PlayerFadeController : MonoBehaviour
                 ChangeFadeProgress(Time.deltaTime / 2.4f);
             }
         }
+        ScreenEffectManager.Instance.SetEdgeWidth(fadeProgress * 0.15f);
+        ScreenEffectManager.Instance.SetEdgeIntensity(fadeProgress * 0.5f);
+        ui.XHZ_Image.fillAmount = fadeProgress;
+        tinnitusSource.volume = fadeProgress;
     }
 
     private void LateUpdate()
@@ -58,6 +70,7 @@ public class PlayerFadeController : MonoBehaviour
         {
             if (!pc.isDead)
             {
+                tinnitusSource.Stop();
                 pc.PlayerDie();
             }
         }

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class UniversalPickUp : MonoBehaviour, IInteractable
 {
+    public AudioSourcePool audioPool;
+    [SerializeField] AudioClip clipPick;//音频
     public Collider2D Collider { get; private set; }
     [SerializeField] string[] Name;
     [SerializeField] string[] Text;
@@ -13,9 +15,13 @@ public class UniversalPickUp : MonoBehaviour, IInteractable
         Debug.Log("PickUp组件可以用");
         Collider = GetComponent<Collider2D>();
     }
+    public void Start()
+    {
+        audioPool = FindFirstObjectByType<AudioSourcePool>();
+    }
     public void Interact(PlayerInteractor player)
     {
-
+        audioPool.PlaySound(clipPick, AudioSourcePool.SfxId.Pick);
         StartCoroutine(InteractCoroutine());
 
     }
