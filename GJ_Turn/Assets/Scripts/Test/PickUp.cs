@@ -19,7 +19,7 @@ public class PickUp : MonoBehaviour , IInteractable
     }
     private IEnumerator InteractCoroutine()
     {
-        Debug.Log("触发接口了");
+        Debug.Log("触发拾取了");
         string s1 = "物品名：钥匙";
         string s2 = "物品名：门";
         string s3 = "这个可以用来开门";
@@ -29,6 +29,6 @@ public class PickUp : MonoBehaviour , IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
-        BackPackUI.Instance.SetItem(this.gameObject , false); //包含Destroy(gameObject);
+        BackPackUI.Instance.SetItem(this.gameObject ); //包含Destroy(gameObject);
     }
 }
