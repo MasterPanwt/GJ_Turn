@@ -17,7 +17,7 @@ public class DecodeBox : MonoBehaviour, IInteractable
 
     private int n ;
 
-    public GameObject key;
+    public GameObject key; //盒子消失后出现的钥匙
     private void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
@@ -27,7 +27,7 @@ public class DecodeBox : MonoBehaviour, IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
-        SubmitBotton.Instance.isSubmitOBJs = true ; //将提交状态设置为多物品模式，再最后一个函数记得设置回去
+        //SubmitBotton.Instance.isSubmitOBJs = true ; //将提交状态设置为多物品模式，再最后一个函数记得设置回去
         switch(n)
         {
             case 0 :
@@ -37,7 +37,7 @@ public class DecodeBox : MonoBehaviour, IInteractable
             BackPackManager.Instance.SubmitItem("钥匙" , Decode2);
             break;
             case 2 :
-            BackPackManager.Instance.SubmitItem("钥匙" , decode3);
+            BackPackManager.Instance.SubmitItem("钥匙" , Decode3);
             break;
         }
     }
@@ -49,16 +49,15 @@ public class DecodeBox : MonoBehaviour, IInteractable
     }
     private void Decode2() 
     {
-        BackPackManager.Instance.SubmitItem("钥匙" , decode3);
+        BackPackManager.Instance.SubmitItem("钥匙" , Decode3);
         n ++;
         
         StartCoroutine(InteractCoroutine2());
     }
-    private void decode3() 
+    private void Decode3() 
     {
         StartCoroutine(InteractCoroutine3());
         n ++;
-        SubmitBotton.Instance.isSubmitOBJs = false ; //提交状态设置回去
     }
     private IEnumerator InteractCoroutine1()
     {

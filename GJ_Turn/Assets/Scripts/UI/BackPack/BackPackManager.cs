@@ -71,10 +71,12 @@ public class BackPackManager : MonoBehaviour
     //第一个参数为检查提交对象的名字，第二个是判断成功执行的函数
     public void SubmitItem(string _checkName , Action _action)
     {
-        Debug.Log("要对比的物体是" + _checkName);
+        //Debug.Log("将提交状态设置为" + _isSubmitOBJs);
+        Debug.Log("要提交的物体是" + _checkName);
         isSubmitting = true; //设置为提交状态
         SubmitBotton.Instance.checkName = _checkName; //将要比较的名字写在这
         SubmitBotton.Instance.onConfirm = _action; //将提交成功后要执行的函数写在这
+        //SubmitBotton.Instance.isSubmitOBJs = _isSubmitOBJs ; //提交状态设置回去
         OpenBackPack();  //打开背包
     }
 
