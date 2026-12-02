@@ -10,7 +10,7 @@ using UnityEngine;
 			- 钥匙出现在谜题盒处，谜题盒消失。（钥匙可拾取）
 */
 
-public class DecodeBox : MonoBehaviour, IInteractable
+public class DecodeBoxInteractable : MonoBehaviour, IInteractable
 {
 
     public Collider2D Collider { get; private set; }
