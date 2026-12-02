@@ -11,9 +11,9 @@ public class PlayerFadeController : MonoBehaviour
     private PlayerController pc;
     private PlayerInteractor pi;
     private XuHuaZhiUI ui;
-    private SettingBGM tinnitusPlayer;
-    private AudioSource tinnitusSource;
-    public AudioClip tinnitusClip;
+    [SerializeField] private SettingBGM tinnitusPlayer;
+    [SerializeField] private AudioSource tinnitusSource;
+    [SerializeField] private AudioClip tinnitusClip;
     private readonly List<FadeController> fadeControllers = new List<FadeController>();
 
     private void Start()
@@ -23,8 +23,6 @@ public class PlayerFadeController : MonoBehaviour
         pc = GetComponent<PlayerController>();
         pi = GetComponentInChildren<PlayerInteractor>();
         ui = FindAnyObjectByType<XuHuaZhiUI>();
-        tinnitusPlayer = GetComponentInChildren<SettingBGM>();
-        tinnitusSource = GetComponentInChildren<AudioSource>();
         tinnitusPlayer.PlaySound(tinnitusClip);
     }
 
@@ -43,10 +41,10 @@ public class PlayerFadeController : MonoBehaviour
                 ChangeFadeProgress(Time.deltaTime / 2.4f);
             }
         }
-        ScreenEffectManager.Instance.SetEdgeWidth(fadeProgress * 0.15f);
-        ScreenEffectManager.Instance.SetEdgeIntensity(fadeProgress * 0.5f);
+        ScreenEffectManager.Instance.SetEdgeWidth(fadeNum <= 50 ? fadeProgress * 0.15f / 2.5f : fadeProgress * 0.15f);
+        ScreenEffectManager.Instance.SetEdgeIntensity(fadeNum <= 50 ? fadeProgress * 0.5f / 2.5f : fadeProgress * 0.5f);
         ui.XHZ_Image.fillAmount = fadeProgress;
-        tinnitusSource.volume = fadeProgress;
+        tinnitusSource.volume = fadeNum <= 50 ? fadeProgress / 2.5f : fadeProgress;
     }
 
     private void LateUpdate()

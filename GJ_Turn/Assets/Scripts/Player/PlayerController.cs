@@ -30,10 +30,16 @@ public class PlayerController : MonoBehaviour
     private readonly List<GameObject> fadeTargets = new List<GameObject>();
     private LayerMask obstacleMask;
     private int interactableMask;
+    private PlayerFadeController pfc;
     public Animator anim { get; private set; }
     public PlayerStateMachine stateMachine { get; private set; }
     public PlayerIdleState idleState { get; private set; }
     public PlayerMoveState moveState { get; private set; }
+    [SerializeField] private SettingBGM footstepPlayer;
+    [SerializeField] private AudioSource footstepSource;
+    [SerializeField] private AudioClip footstepClip;
+    private AudioSourcePool audioPool;
+    [SerializeField] private AudioClip flashBurstClip;
 
     private void Awake()
     {
@@ -48,6 +54,7 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        pfc = GetComponent<PlayerFadeController>();
         stateMachine.Init(idleState);
         foreach (GameObject target in fadeTargets)
         {
@@ -57,11 +64,31 @@ public class PlayerController : MonoBehaviour
             else
                 col.enabled = false;
         }
+        footstepSource.volume = 0.5f;
+        audioPool = FindAnyObjectByType<AudioSourcePool>();
     }
 
     private void Update()
     {
         moveInput = canMove ? new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized : Vector2.zero;
+        if (pfc.fadeNum <= 50)
+        {
+            if (moveInput != Vector2.zero && !footstepSource.isPlaying)
+            {
+                footstepPlayer.PlaySound(footstepClip);
+            }
+            else if (moveInput == Vector2.zero && footstepSource.isPlaying)
+            {
+                footstepSource.Stop();
+            }
+        }
+        else
+        {
+            if (footstepSource.isPlaying)
+            {
+                footstepSource.Stop();
+            }
+        }
         anim.SetInteger("Horizontal", canMove ? (int)Input.GetAxisRaw("Horizontal") : 0);
         anim.SetInteger("Vertical", canMove ? (int)Input.GetAxisRaw("Vertical") : 0);
         // 为方便Mirror检测，此处PlayerDirection均为实际方向的相反值
@@ -97,6 +124,8 @@ public class PlayerController : MonoBehaviour
         dazzleTimer = Mathf.Clamp(dazzleTimer - Time.deltaTime, 0f, 0.4f);
         if (isFlashOn && batteryCnt > 0 && dazzleTimer == 0f && Input.GetKeyDown(KeyCode.Q))
         {
+            audioPool.PlaySound(flashBurstClip, AudioSourcePool.SfxId.FlashBurst);
+            ScreenEffectManager.Instance.ScreenFlash(0.3f, 0.02f, 0.38f);
             StartCoroutine(Dazzle());
             batteryCnt--;
             dazzleTimer = 0.4f;

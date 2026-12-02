@@ -112,16 +112,16 @@ public class ScreenEffectManager : MonoBehaviour
         SetFade(to);
     }
 
-    private IEnumerator ScreenFlashRoutine(float inTime, float outTime)
+    private IEnumerator ScreenFlashRoutine(float val, float inTime, float outTime)
     {
         SetColor(Color.white);
         if (inTime <= 0f)
         {
-            SetFade(1f);
+            SetFade(val);
         }
         else
         {
-            yield return FadeTransRoutine(1f, inTime);
+            yield return FadeTransRoutine(val, inTime);
         }
         if (outTime <= 0f)
         {
@@ -215,9 +215,9 @@ public class ScreenEffectManager : MonoBehaviour
         StartCoroutine(FadeTransRoutine(to, duration));
     }
 
-    public void ScreenFlash(float inTime, float outTime)
+    public void ScreenFlash(float val, float inTime, float outTime)
     {
-        StartCoroutine(ScreenFlashRoutine(inTime, outTime));
+        StartCoroutine(ScreenFlashRoutine(val, inTime, outTime));
     }
 
     public void ScreenShake(float intensity, float interval, float duration)
