@@ -51,6 +51,7 @@ public class XuHuaZhiUI : MonoBehaviour
     }
     void Update()
     {
+        /*
         if(Input.GetKeyDown(KeyCode.Q) && !isHeal)
         {
             Debug.Log("开始恢复");
@@ -64,5 +65,6 @@ public class XuHuaZhiUI : MonoBehaviour
             StartCoroutine(HealAnimation(0));
 
         }
+        */
     }
 }
