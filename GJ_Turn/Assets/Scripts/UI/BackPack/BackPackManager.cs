@@ -56,9 +56,18 @@ public class BackPackManager : MonoBehaviour
     //判断是否主动打开背包
     public void OpenBackPack()
     {
-        IntroPanel.SetActive(false);
-        backPackPanel.SetActive(true);
-        Time.timeScale = 0f;
+        if(!backPackPanel.activeInHierarchy) //背包没被打开
+        {
+            IntroPanel.SetActive(false);
+            backPackPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            CloseBackPack();
+        }
+
+        
     }
 
     //关闭背包

@@ -47,6 +47,13 @@ public class DecodePanelManager : MonoBehaviour
         DecodePanel.SetActive(true);
         
     }
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            CloseDecodePanel();
+        }
+    }
 
     //检查密码是否正确
     private bool CheckPassword()
@@ -95,13 +102,12 @@ public class DecodePanelManager : MonoBehaviour
         
     }
 
-    //确认界面的 取消按钮 返回空密码状态
+    //确认界面的 取消按钮 返回空密码状态 ,也是清空按钮
     public void OnCancel()
     {
         inputPassword = "";
         showPassWord.text = inputPassword;
         CheckPanel.SetActive(false);
-
     }
 
     //显示密码错误
@@ -111,4 +117,14 @@ public class DecodePanelManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1); //等待一秒
         errorOBJ_Text.text = null;
     }
+
+    public void CloseDecodePanel()
+    {
+        DecodePanel.SetActive(false);
+        inputPassword = "";
+        showPassWord.text = inputPassword;
+        CheckPanel.SetActive(false);
+    }
+
+
 }
