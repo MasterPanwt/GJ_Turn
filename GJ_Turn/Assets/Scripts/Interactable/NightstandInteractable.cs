@@ -16,7 +16,9 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
     public Collider2D Collider { get; private set; }
 
     private bool haveFamilyPhoto = false;
-    private bool haveSubmitFamilyPhoto = false;
+    public bool haveSubmitFamilyPhoto = false;
+
+    public bool isFirst = true;
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
@@ -25,6 +27,11 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
 
     public void Interact(PlayerInteractor player)
     {
+        if(isFirst) //这个用于学习桌子的判断
+        {
+            isFirst = false;
+            StartCoroutine(WithoutPhotoDialogue()); //背包没全家福就提示去找
+        }
         if(!haveSubmitFamilyPhoto) //如果没有提交过全家福
         {
             foreach (GameObject FamilyPhoto in BackPackUI.Instance.backPackItems) //查找是否有全家福
@@ -37,11 +44,11 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
 
             if(!haveFamilyPhoto)
             {
-                StartCoroutine(WithoutPhotoDialogue());
+                StartCoroutine(WithoutPhotoDialogue()); //背包没全家福就提示去找
             }
             else
             {
-                BackPackManager.Instance.SubmitItem("familyPhoto" , SubmitPhoto);
+                BackPackManager.Instance.SubmitItem("familyPhoto" , SubmitPhoto); //背包有全家福就让提交
 
             }
         }
