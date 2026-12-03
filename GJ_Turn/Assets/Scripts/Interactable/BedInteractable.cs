@@ -27,6 +27,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
 
     public AudioClip wakeUpClip;
     public AudioClip bedSleepClip;
+    public bool canFinish = false;
 
     public void Awake()
     {
@@ -45,7 +46,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         }
         */
 
-        bool canFinish = false;
+        //bool canFinish = false;
         foreach(GameObject backPackItem in BackPackUI.Instance.backPackItems)
         {
             if(keyGameObjectName == backPackItem.name)

@@ -24,6 +24,8 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
 
     private int n ;
 
+    public GameObject bed; //睡觉的床的出口拖入
+
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
@@ -76,6 +78,8 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
     private void Sumbit3() 
     {
         StartCoroutine(DialogueCoroutine3());
+        bed.GetComponent<BedInteractable>().canFinish = true;
+
 
         //SubmitBotton.Instance.isSubmitOBJs = false ; //提交状态设置回去
         //提交第三次后的更新占位
@@ -112,9 +116,7 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
 
-        ScreenEffectManager.Instance.BlackscreenText("困了想睡觉", 1, 2 , 1, 3, 4);
-
-        gameObject.SetActive(false);
+        ScreenEffectManager.Instance.BlackscreenText("困了想睡觉", 1, 1 , 1, 1, 1);
     }
 
     private IEnumerator FirstDialogue()
