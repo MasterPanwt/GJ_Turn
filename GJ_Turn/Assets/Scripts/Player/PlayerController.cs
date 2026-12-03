@@ -7,17 +7,20 @@ using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance { get; private set; }
+    private Vector2 startPos;
+    public UnityEvent onPlayerDie;
     public enum Direction
     {
         Up, Down, Left, Right
     }
 
-    public float moveSpeed = 4f;
+    public float moveSpeed = 6f;
     public Direction playerDirection { get; private set; }
     public bool isDead { get; private set; } = false;
     public bool canMove = true;
     public bool isFlashOn = false;
-    private int batteryCnt = 100;  // Only for testing
+    private int batteryCnt = 0;
     private float dazzleTimer = 0f;
     public UnityEvent onDazzle;
     public Vector2 moveInput { get; private set; }
@@ -43,6 +46,13 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
         rb = GetComponent<Rigidbody2D>();
         obstacleMask = LayerMask.GetMask("Flash Obstacle");
         interactableMask = LayerMask.NameToLayer("Interactable");
@@ -54,6 +64,7 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        startPos = transform.position;
         pfc = GetComponent<PlayerFadeController>();
         stateMachine.Init(idleState);
         foreach (GameObject target in fadeTargets)
@@ -64,7 +75,7 @@ public class PlayerController : MonoBehaviour
             else
                 col.enabled = false;
         }
-        footstepSource.volume = 0.5f;
+        footstepSource.volume = 0.3f;
         audioPool = FindAnyObjectByType<AudioSourcePool>();
     }
 
@@ -216,12 +227,48 @@ public class PlayerController : MonoBehaviour
         flash.volumeIntensity = 0f;
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += ResetPlayerAfterScene;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= ResetPlayerAfterScene;
+    }
+
+    private IEnumerator PlayerDieRoutine()
+    {
+        SceneLoader.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
+        ScreenEffectManager.Instance.BlackscreenText("", 1f, 0f, 0f, 0f, 1f);
+        yield return new WaitForSeconds(1f);
+        onPlayerDie?.Invoke();
+    }
+
     public void PlayerDie()
     {
         isDead = true;
         canMove = false;
-        // PlayDeathSFX
-        SceneLoader.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
-        ScreenEffectManager.Instance.BlackscreenText("", 1f, 0f, 0f, 0f, 1f);
+        StartCoroutine(PlayerDieRoutine());
+    }
+
+    public void ResetPlayer()
+    {
+        anim.SetInteger("Horizontal", 0);
+        anim.SetInteger("Vertical", -1);
+        stateMachine.Init(moveState);
+        transform.position = startPos;
+        isDead = false;
+        canMove = true;
+        isFlashOn = false;
+        batteryCnt = 0;
+        dazzleTimer = 0f;
+        flashAngle = 180f;
+        currentFlashAngle = 180f;
+    }
+
+    public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
+    {
+        audioPool = FindAnyObjectByType<AudioSourcePool>();
     }
 }

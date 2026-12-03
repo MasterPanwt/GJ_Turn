@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerFadeController : MonoBehaviour
 {
@@ -95,5 +96,26 @@ public class PlayerFadeController : MonoBehaviour
     public void ChangeFadeProgress(float val)
     {
         fadeProgress = Mathf.Clamp(fadeProgress + val, 0f, 1f);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += ResetPlayerAfterScene;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= ResetPlayerAfterScene;
+    }
+
+    public void ResetPlayer()
+    {
+        fadeNum = 0;
+        fadeProgress = 0f;
+    }
+
+    public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
+    {
+        ui = FindAnyObjectByType<XuHuaZhiUI>();
     }
 }
