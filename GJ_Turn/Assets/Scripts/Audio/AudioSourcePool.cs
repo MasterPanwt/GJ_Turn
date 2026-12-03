@@ -69,6 +69,20 @@ public class AudioSourcePool : MonoBehaviour
 
     // 保存对象池中的所有音频播放器
     private List<AudioSource> audioSources = new List<AudioSource>();
+    public static AudioSourcePool Instance {get ;private set;}
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        DontDestroyOnLoad(this.gameObject);
+    }
 
     private void Start()
     {
@@ -138,7 +152,7 @@ public class AudioSourcePool : MonoBehaviour
         source.gameObject.SetActive(false);
     }
     
-    public void PlaySound(AudioClip clip, SfxId id)
+    public void PlaySound(AudioClip clip, SfxId id , float _duration = 0 , bool useDuration = false)
     {
         // 从对象池获取一个空闲播放器
         AudioSource source = GetAudioSource();
@@ -164,6 +178,11 @@ public class AudioSourcePool : MonoBehaviour
 
         // 计算音效实际播放时间
         float playTime = clip.length;
+
+        if(useDuration)
+        {
+            playTime = _duration;
+        }
 
         // 播放结束后，将播放器归还对象池
         StartCoroutine(ReturnAfterPlay(source, playTime));

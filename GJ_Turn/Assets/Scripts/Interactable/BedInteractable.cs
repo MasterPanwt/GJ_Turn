@@ -25,6 +25,9 @@ public class BedInteractable : MonoBehaviour, IInteractable
     //新场景名
     public string newSceneName;
 
+    public AudioClip wakeUpClip;
+    public AudioClip bedSleepClip;
+
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
@@ -71,9 +74,12 @@ public class BedInteractable : MonoBehaviour, IInteractable
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
         //上床音效占位
+        AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
 
-        yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine(newSceneName));
+        yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine(newSceneName , 4));
         //起床音效占位
+        AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
+
 
         //起床对话框
         yield return StartCoroutine(
