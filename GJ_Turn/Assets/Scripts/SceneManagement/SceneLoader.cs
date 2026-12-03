@@ -33,7 +33,7 @@ public class SceneLoader : MonoBehaviour
         
     }
 
-    public IEnumerator TransitionCoroutine(string newSceneName)
+    public IEnumerator TransitionCoroutine(string newSceneName , float _duration = 1)
     {
         //保存所有持久化数据
 
@@ -42,6 +42,8 @@ public class SceneLoader : MonoBehaviour
 
         //异步加载新场景
         yield return SceneManager.LoadSceneAsync(newSceneName); //新方法
+
+        yield return new WaitForSecondsRealtime(_duration);
 
         //加载所有数据
 

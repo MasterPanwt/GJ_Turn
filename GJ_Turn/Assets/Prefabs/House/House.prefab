@@ -9242,7 +9242,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -1972
+  m_InstanceId: -84010
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -11635,7 +11635,6 @@ GameObject:
   - component: {fileID: 3032078432581564908}
   - component: {fileID: 2579371715258953474}
   - component: {fileID: 3865946616529200843}
-  - component: {fileID: 5993286520032329475}
   m_Layer: 0
   m_Name: bed_double_white
   m_TagString: Untagged
@@ -11800,18 +11799,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.64, y: 0.64}
   m_EdgeRadius: 0
---- !u!114 &5993286520032329475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6596225911344106966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21c5058e56bfa3046bb886e38c7357e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &6612908146978764635
 GameObject:
   m_ObjectHideFlags: 0

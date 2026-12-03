@@ -19,7 +19,7 @@ public class DialogueBox : MonoBehaviour
     public GameObject Inventory;
     public GameObject InteractCheck;
     public GameObject Interactor;
-    public GameObject player ;
+    private GameObject player ;
 
     // 是否正在对话
     private bool isDialogue = false;
@@ -35,11 +35,14 @@ public class DialogueBox : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+        
     }
     private void Start()
     {
         // 游戏开始时隐藏对话框
         dialoguePanel.SetActive(false);
+        player = GameObject.FindGameObjectWithTag("Player");
+
     }
 
     private IEnumerator WaitForClick()
