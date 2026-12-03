@@ -30,25 +30,25 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
         switch(n)
         {
             case 0 :
-            BackPackManager.Instance.SubmitItem("钥匙" , Decode1);
+            BackPackManager.Instance.SubmitItem("谜题部件" , Decode1);
             break;
             case 1 :
-            BackPackManager.Instance.SubmitItem("钥匙" , Decode2);
+            BackPackManager.Instance.SubmitItem("谜题部件" , Decode2);
             break;
             case 2 :
-            BackPackManager.Instance.SubmitItem("钥匙" , Decode3);
+            BackPackManager.Instance.SubmitItem("谜题部件" , Decode3);
             break;
         }
     }
     private void Decode1() 
     {
-        BackPackManager.Instance.SubmitItem("钥匙" , Decode2);
+        BackPackManager.Instance.SubmitItem("谜题部件" , Decode2);
         n ++;
         StartCoroutine(InteractCoroutine1());
     }
     private void Decode2() 
     {
-        BackPackManager.Instance.SubmitItem("钥匙" , Decode3);
+        BackPackManager.Instance.SubmitItem("谜题部件" , Decode3);
         n ++;
         
         StartCoroutine(InteractCoroutine2());
@@ -60,8 +60,8 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     }
     private IEnumerator InteractCoroutine1()
     {
-        string s1 = "门";
-        string s3 = "你使用了第一把钥匙";
+        string s1 = "谜题盒";
+        string s3 = "放入了第一块碎片";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         yield return StartCoroutine(
@@ -70,8 +70,8 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     }
     private IEnumerator InteractCoroutine2()
     {
-        string s1 = "门";
-        string s3 = "你使用了第二把钥匙";
+        string s1 = "谜题盒";
+        string s3 = "放入了第二块碎片";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         yield return StartCoroutine(
@@ -80,8 +80,8 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     }
     private IEnumerator InteractCoroutine3()
     {
-        string s1 = "门";
-        string s3 = "你使用了第三把钥匙";
+        string s1 = "谜题盒";
+        string s3 = "放入了第三块碎片";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
 

@@ -53,6 +53,9 @@ public class PopItemsInteractable : MonoBehaviour, IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(Name, Text, Name.Length)
         );
-        item.gameObject.SetActive(true);
+        if (item != null)
+        {
+            item.gameObject.SetActive(true);
+        }
     }
 }
