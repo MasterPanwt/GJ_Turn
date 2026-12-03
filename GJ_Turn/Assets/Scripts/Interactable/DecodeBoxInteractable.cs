@@ -27,7 +27,6 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
-        //SubmitBotton.Instance.isSubmitOBJs = true ; //将提交状态设置为多物品模式，再最后一个函数记得设置回去
         switch(n)
         {
             case 0 :

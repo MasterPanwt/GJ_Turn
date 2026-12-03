@@ -21,6 +21,7 @@ public class UniversalPickUp : MonoBehaviour, IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
+        Debug.Log(name + "触发了通用拾取交互");
         audioPool.PlaySound(clipPick, AudioSourcePool.SfxId.Pick);
         StartCoroutine(InteractCoroutine());
 

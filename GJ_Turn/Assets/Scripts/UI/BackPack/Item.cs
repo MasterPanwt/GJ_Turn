@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
+//这个脚本要挂在可以被拾取的物体上，用于记录这个物品在背包的状态，
+//注意这个脚本没有交互接口仅提供数据保留，要交互请再写个Interactable脚本
 public class Item : MonoBehaviour//, IInteractable
 {
     [HideInInspector]
