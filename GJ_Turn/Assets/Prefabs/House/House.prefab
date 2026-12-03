@@ -1160,9 +1160,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3833517002067785383}
   - component: {fileID: 9162115336029981606}
-  - component: {fileID: 2316735368274129549}
-  - component: {fileID: 340423139811272665}
   - component: {fileID: 6116292403912260546}
+  - component: {fileID: 8338107997275014020}
   m_Layer: 0
   m_Name: nightstand_with_two_drawers
   m_TagString: Untagged
@@ -1237,39 +1236,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2316735368274129549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2075568435584782344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19fd2d4cf0f98344eb91aadbc4c32507, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ItemName: 
-  Data: test
-  sprite: {fileID: 0}
---- !u!114 &340423139811272665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2075568435584782344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03edfb956a1578c4c8770cc1c7baa810, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioPool: {fileID: 0}
-  clipPick: {fileID: 8300000, guid: ac91352228b09b64b8673c1ed6b5937f, type: 3}
-  Name:
-  - "\u65E5\u8BB0\u9875"
-  Text:
-  - "\u8BB0\u8F7D\u4E86\u4E3B\u89D2\u5E2E\u52A9\u522B\u4EBA\u7684\u4E00\u4EF6\u4E8B"
 --- !u!61 &6116292403912260546
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1315,6 +1281,20 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.4375, y: 1.625}
   m_EdgeRadius: 0
+--- !u!114 &8338107997275014020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075568435584782344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007463f29bdd67b439e173574aba3824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  haveSubmitFamilyPhoto: 0
+  isFirst: 1
 --- !u!1 &2089420359460529231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2112,8 +2092,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioPool: {fileID: 0}
   clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
-  Name: []
-  Text: []
+  Name:
+  - "\u65E5\u8BB0\u9875"
+  Text:
+  - "\u8FD9\u662F\u65E5\u8BB0\u9875"
 --- !u!61 &2143131769983822830
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5807,6 +5789,7 @@ GameObject:
   - component: {fileID: 6947277366196910701}
   - component: {fileID: 8932052104430059691}
   - component: {fileID: 5368499660889952292}
+  - component: {fileID: 550044923149075348}
   m_Layer: 0
   m_Name: Desk
   m_TagString: Untagged
@@ -5927,6 +5910,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.7949915, y: 2.9309645}
   m_EdgeRadius: 0
+--- !u!114 &550044923149075348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486752902895635848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb581f70f9f5bb44b85390af6ebf1ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Nightstand: {fileID: 2075568435584782344}
 --- !u!1 &3524769908805729962
 GameObject:
   m_ObjectHideFlags: 0
@@ -9242,7 +9238,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -84010
+  m_InstanceId: -131240
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
