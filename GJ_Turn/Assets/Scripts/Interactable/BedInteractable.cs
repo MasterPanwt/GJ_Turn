@@ -2,20 +2,94 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
+/*
+1. 判断当前是否获得通关道具
+2. 是：
+	- 对话框
+	- 对话框结束后黑屏+播放上床音频（cloth-rustle，按需剪辑，可在cut.audio在线剪辑）
+	- 转到下一个场景。
+	- 亮屏+播放起床音频（clock的二选一，按需剪辑）
+	- 起床后一个对话框
+3. 否:
+	 - 对话框
+*/
 public class BedInteractable : MonoBehaviour, IInteractable
 {
     public Collider2D Collider { get; private set; }
+
+    //public GameObject keyGameObject;
+
+    public string keyGameObjectName; //关键物品名
+
+    //新场景名
+    public string newSceneName;
+
     public void Awake()
     {
+        gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
+        DontDestroyOnLoad(this.gameObject);
     }
     public void Interact(PlayerInteractor player)
     {
+        /*
         PlayerController pc = player.GetComponentInParent<PlayerController>();
         PlayerFadeController pfc = player.GetComponentInParent<PlayerFadeController>();
         if (pfc.fadeNum > 50)
         {
             pc.PlayerDie();
         }
+        */
+
+        bool canFinish = false;
+        foreach(GameObject backPackItem in BackPackUI.Instance.backPackItems)
+        {
+            if(keyGameObjectName == backPackItem.name)
+            {
+                canFinish = true;
+            }
+        }
+        if(canFinish)
+        {
+            StartCoroutine(FinishedCoroutine());
+        }
+        else
+        {
+            StartCoroutine(UnFinishedCoroutine());
+        }
+    }
+    private IEnumerator FinishedCoroutine()
+    {
+        string s1 = "床";
+        string s3 = "好困呀，睡一觉吧";
+        string s4 = "起床了";
+        string[] strings1 = {s1};
+        string[] strings2 = {s3};
+        string[] strings3 = {s4};
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+        );
+        //上床音效占位
+
+        yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine(newSceneName));
+        //起床音效占位
+
+        //起床对话框
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings3, 1)
+        );
+
+    }
+    private IEnumerator UnFinishedCoroutine()
+    {
+        string s1 = "床";
+        string s3 = "你似乎还有很多事没做";
+        string[] strings1 = {s1};
+        string[] strings2 = {s3};
+        //没收集到道具对话框
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+        );
     }
 }

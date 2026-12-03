@@ -464,6 +464,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!114 &373260999180731224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -614,6 +615,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!114 &6282191298535203189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -979,6 +981,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!114 &3449899481911818479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1504,6 +1507,7 @@ MonoBehaviour:
   submitObjectName: 
   checkName: 
   errorOBJ_Text: {fileID: 6239990882367191821}
+  SubmitOBJ: {fileID: 0}
 --- !u!1 &6719671964761194833
 GameObject:
   m_ObjectHideFlags: 0
@@ -1654,6 +1658,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!1 &7105229805710489131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1938,6 +1943,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!1 &8061741318377651272
 GameObject:
   m_ObjectHideFlags: 0
@@ -2378,6 +2384,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   introPanel: {fileID: 4149083337477272681}
   submitBotton: {fileID: 9202117506030636555}
+  canDestory: 1
 --- !u!114 &341241666748635491
 MonoBehaviour:
   m_ObjectHideFlags: 0
