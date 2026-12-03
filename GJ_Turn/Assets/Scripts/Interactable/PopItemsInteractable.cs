@@ -37,12 +37,13 @@ public class PopItemsInteractable : MonoBehaviour, IInteractable
     {
         if(!isInteracted)
         {
+            audioPool.PlaySound(clipInteract, AudioSourcePool.SfxId.Pick);
             StartCoroutine(InteractCoroutine(Name1, Text1));
-            item.gameObject.SetActive(true);
             isInteracted = true;
         }
         else
         {
+            audioPool.PlaySound(clipInteract, AudioSourcePool.SfxId.Pick);
             StartCoroutine(InteractCoroutine(Name2, Text2));
         }
     }
@@ -52,5 +53,6 @@ public class PopItemsInteractable : MonoBehaviour, IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(Name, Text, Name.Length)
         );
+        item.gameObject.SetActive(true);
     }
 }
