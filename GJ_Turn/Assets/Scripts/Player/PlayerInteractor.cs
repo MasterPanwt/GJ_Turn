@@ -8,6 +8,7 @@ using static UnityEngine.UI.Image;
 public class PlayerInteractor : MonoBehaviour
 { 
     public GameObject interactPanel;
+
     //public TMP_Text interactPrompt; //屏幕上的交互提示文字
     IInteractable interactable; //可交互的组件
     [SerializeField] float radius = 0.5f;//交互半径
@@ -30,6 +31,14 @@ public class PlayerInteractor : MonoBehaviour
         // 如果得到最近可交互物，就执行交互方法
         if (hit != null && canInteract)
         {
+            interactPanel.SetActive(true);
+            interactPanel.transform.position = 
+            new Vector3 (
+                hit.Collider.gameObject.transform.position.x - 1f , //向左偏一点，避免挡到物品
+                hit.Collider.gameObject.transform.position.y , 
+                hit.Collider.gameObject.transform.position.z
+                );
+
             OpenInteractPanel();
             if (Input.GetKeyDown(KeyCode.E))
             {
