@@ -16,7 +16,7 @@ public class DoorInteractable : MonoBehaviour, IInteractable
     private Transform open;
     private Transform close;
     public bool isClosed = true;
-    [HideInInspector]public bool isLocked = false;
+    public bool isLocked = false;
     public void Awake()
     {
         Collider = GetComponent<Collider2D>();

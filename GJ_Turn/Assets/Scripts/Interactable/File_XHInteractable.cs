@@ -34,7 +34,7 @@ public class File_XHInteractable : MonoBehaviour,IInteractable
     private IEnumerator DecodeTrue()
     {
         string s1 = "日记页";
-        string s3 = "日记页正的在这呀！";
+        string s3 = "文件夹里翻出了小学作文、中学奖状、以及一页日记";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         //没收集到道具对话框

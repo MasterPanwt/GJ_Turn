@@ -36,7 +36,7 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
         {
             foreach (GameObject FamilyPhoto in BackPackUI.Instance.backPackItems) //查找是否有全家福
             {
-                if(FamilyPhoto.name == "familyPhoto")
+                if(FamilyPhoto.name == "FamilyPhoto")
                 {
                     haveFamilyPhoto = true;
                 }
@@ -48,7 +48,7 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
             }
             else
             {
-                BackPackManager.Instance.SubmitItem("familyPhoto" , SubmitPhoto); //背包有全家福就让提交
+                BackPackManager.Instance.SubmitItem("FamilyPhoto" , SubmitPhoto); //背包有全家福就让提交
 
             }
         }

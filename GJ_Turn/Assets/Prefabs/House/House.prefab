@@ -1766,6 +1766,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ec6f65730e466144b1f4a6e1c86ace0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bed: {fileID: 0}
 --- !u!114 &373297804263303580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2057,12 +2058,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2890072681663579893}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.79, y: -0.48, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.33, y: -19.65, z: -0.08119302}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7176735501831290538}
+  m_Father: {fileID: 6279021819539766863}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1009305034476196687
 MonoBehaviour:
@@ -6030,6 +6031,7 @@ Transform:
   - {fileID: 7791587872983886327}
   - {fileID: 446622415435849357}
   - {fileID: 7176735501831290538}
+  - {fileID: 3463274403329005267}
   m_Father: {fileID: 6930160241819449892}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5066995770798565071
@@ -9239,7 +9241,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -22090
+  m_InstanceId: 68326
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -26769,8 +26771,7 @@ Transform:
   m_LocalPosition: {x: 5.12, y: -19.17, z: -0.08119302}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3463274403329005267}
+  m_Children: []
   m_Father: {fileID: 6279021819539766863}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7383392780276349402
