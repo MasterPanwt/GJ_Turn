@@ -6,12 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/House/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/House/Turn(1).unity
+    guid: 08f93c1accc79e74d8ee78da607c23d9
   - enabled: 1
-    path: Assets/Scenes/TestScene/Test1.unity
-    guid: c208cecaab5df4b4a8b2ca846be04305
-  - enabled: 1
-    path: Assets/Scenes/TestScene/Test2.unity
-    guid: 6ed0cf1b92069364783717fb515093f9
+    path: Assets/Scenes/House/Turn(2).unity
+    guid: 7ad1d4fecee072f4dba55fa6c18cf99e
   m_configObjects: {}
