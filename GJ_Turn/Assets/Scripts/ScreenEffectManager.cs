@@ -209,29 +209,29 @@ public class ScreenEffectManager : MonoBehaviour
         yield return FadeTransRoutine(0f, screenOutTime);
     }
 
-    public void ScreenFadeTrans(Color col, float to, float duration)
+    public CoroutineWaiter ScreenFadeTrans(Color col, float to, float duration)
     {
         SetColor(col);
-        StartCoroutine(FadeTransRoutine(to, duration));
+        return new CoroutineWaiter(FadeTransRoutine(to, duration));
     }
 
-    public void ScreenFlash(float val, float inTime, float outTime)
+    public CoroutineWaiter ScreenFlash(float val, float inTime, float outTime)
     {
-        StartCoroutine(ScreenFlashRoutine(val, inTime, outTime));
+        return new CoroutineWaiter(ScreenFlashRoutine(val, inTime, outTime));
     }
 
-    public void ScreenShake(float intensity, float interval, float duration)
+    public CoroutineWaiter ScreenShake(float intensity, float interval, float duration)
     {
-        StartCoroutine(ScreenShakeRoutine(intensity, interval, duration));
+        return new CoroutineWaiter(ScreenShakeRoutine(intensity, interval, duration));
     }
 
-    public void TextAlphaTrans(float to, float duration)
+    public CoroutineWaiter TextAlphaTrans(float to, float duration)
     {
-        StartCoroutine(TextAlphaTransRoutine(to, duration));
+        return new CoroutineWaiter(TextAlphaTransRoutine(to, duration));
     }
 
-    public void BlackscreenText(string val, float screenInTime, float textInTime, float duration, float textOutTime, float screenOutTime)
+    public CoroutineWaiter BlackscreenText(string val, float screenInTime, float textInTime, float duration, float textOutTime, float screenOutTime)
     {
-        StartCoroutine(BlackscreenTextRoutine(val, screenInTime, textInTime, duration, textOutTime, screenOutTime));
+        return new CoroutineWaiter(BlackscreenTextRoutine(val, screenInTime, textInTime, duration, textOutTime, screenOutTime));
     }
 }

@@ -38,7 +38,8 @@ public class SceneLoader : MonoBehaviour
         //保存所有持久化数据
 
         //淡出场景
-        yield return StartCoroutine(ScreenFader.Instance.FadeSceneOut()); 
+        //yield return StartCoroutine(ScreenFader.Instance.FadeSceneOut()); 
+        yield return ScreenEffectManager.Instance.ScreenFadeTrans(Color.black, 1f, 1f).WaitForCompletion();
 
         //异步加载新场景
         yield return SceneManager.LoadSceneAsync(newSceneName); //新方法
@@ -56,7 +57,8 @@ public class SceneLoader : MonoBehaviour
         SetEnteringPosition(entrance);
 
         //淡入新场景
-        yield return StartCoroutine(ScreenFader.Instance.FadeSceneIn());
+        //yield return StartCoroutine(ScreenFader.Instance.FadeSceneIn());
+        yield return ScreenEffectManager.Instance.ScreenFadeTrans(Color.black, 0f, 1f).WaitForCompletion();
     }
 
     private void SetEnteringPosition(SceneEntrance entrance)

@@ -1,15 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class FadeController : MonoBehaviour
 {
+    public enum FadeType
+    {
+        Normal, CantDefade, TriggerAfterDefade
+    }
+
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
 
+    public FadeType fadeType;
     SpriteRenderer sr;
     [SerializeField] private float fullduration = 1.2f;
     [Range(0f,1f)] public float progress = 0f;
+    private float lastProgress = 0f;
+    private AudioSource fadeSource;
 
     Coroutine _co;
     Collider2D _collider;
@@ -30,17 +40,33 @@ public class FadeController : MonoBehaviour
             Debug.LogError($"[{name}] 没有 SpriteRenderer", this);
             this.enabled = false; 
         }
+        fadeSource = GetComponent<AudioSource>();
     }
 
     private void Start()
     {
-        if (player == null)
-        {
-            player = GameObject.Find("Player");
-            playerController = player.GetComponent<PlayerController>();
-        }
+        playerController = PlayerController.Instance;
+        player = playerController.gameObject;
         playerController.AddTarget(this.gameObject);
         Apply(progress);
+    }
+
+    private void Update()
+    {
+        if (progress == 1f && fadeSource.isPlaying)
+        {
+            fadeSource.Stop();
+        }
+        if (progress > lastProgress && !fadeSource.isPlaying)
+        {
+            fadeSource.time = (fadeSource.clip.length - fullduration) + fullduration * progress;
+            fadeSource.Play();
+        }
+        else if (progress < lastProgress && fadeSource.isPlaying)
+        {
+            fadeSource.Stop();
+        }
+        lastProgress = progress;
     }
 
     private void OnDestroy()
@@ -82,7 +108,7 @@ public class FadeController : MonoBehaviour
     }
     public void Apply(float val)//改变不透明度
     {
-        if (val == 1f)
+        if (val == 1f && fadeType != FadeType.TriggerAfterDefade)
         {
             _collider.isTrigger = false;
         }

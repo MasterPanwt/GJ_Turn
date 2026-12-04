@@ -7,6 +7,8 @@ public class HUDManager : MonoBehaviour
     // Start is called before the first frame update
     public static HUDManager Instance {get ;private set;}
 
+    private Canvas _canvas;
+
     private void Awake()
     {
         if (Instance == null)
@@ -18,6 +20,16 @@ public class HUDManager : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+        _canvas = this.gameObject.GetComponent<Canvas>();
+
         
+    }
+
+    void Update()
+    {
+        if(_canvas.worldCamera == null)
+        {
+            _canvas.worldCamera = Camera.main;
+        }
     }
 }
