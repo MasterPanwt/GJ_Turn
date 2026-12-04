@@ -78,7 +78,7 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
     private void Sumbit3() 
     {
         StartCoroutine(DialogueCoroutine3());
-        bed.GetComponent<BedInteractable>().canFinish = true;
+        bed.GetComponent<BedInteractable>().canFinish = true; //可以结束这一天
 
 
         //SubmitBotton.Instance.isSubmitOBJs = false ; //提交状态设置回去

@@ -18,9 +18,11 @@ public class BedInteractable : MonoBehaviour, IInteractable
 {
     public Collider2D Collider { get; private set; }
 
+    public static BedInteractable Instance {get ;private set;}
+
     //public GameObject keyGameObject;
 
-    public string keyGameObjectName; //关键物品名
+    //public string keyGameObjectName; //关键物品名
 
     //新场景名
     public string newSceneName;
@@ -31,6 +33,15 @@ public class BedInteractable : MonoBehaviour, IInteractable
 
     public void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        DontDestroyOnLoad(gameObject);
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
         DontDestroyOnLoad(this.gameObject);
@@ -49,10 +60,12 @@ public class BedInteractable : MonoBehaviour, IInteractable
         //bool canFinish = false;
         foreach(GameObject backPackItem in BackPackUI.Instance.backPackItems)
         {
+            /*
             if(keyGameObjectName == backPackItem.name)
             {
                 canFinish = true;
             }
+            */
         }
         if(canFinish)
         {
