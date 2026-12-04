@@ -12,6 +12,7 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
     [SerializeField] AudioClip clipOpen;
     [SerializeField] AudioClip clipClose;
     public bool isLightOn = true;
+    public bool isLocked = false;
     public Light2D globalLight;
     public Collider2D Collider { get; private set; }
     
@@ -29,21 +30,31 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
     public void Start()
     {
         audioPool = FindFirstObjectByType<AudioSourcePool>();
+        if (!isLightOn) globalLight.intensity = 0f;
+        else globalLight.intensity = 0.8f;
     }
     public void Interact(PlayerInteractor player)
     {
         //循环开关灯
-        if(isLightOn)
+        if (isLocked)
         {
-            audioPool.PlaySound(clipOpen, AudioSourcePool.SfxId.DoorOpen);
-            globalLight.intensity = duck;
-            isLightOn = false;
+            if (isLightOn)
+            {
+                audioPool.PlaySound(clipOpen, AudioSourcePool.SfxId.DoorOpen);
+                globalLight.intensity = duck;
+                isLightOn = false;
+            }
+            else
+            {
+                audioPool.PlaySound(clipClose, AudioSourcePool.SfxId.DoorLocked);
+                globalLight.intensity = bright;
+                isLightOn = true;
+            }
         }
         else
         {
-            audioPool.PlaySound(clipClose, AudioSourcePool.SfxId.DoorLocked);
-            globalLight.intensity = bright;
-            isLightOn= true;
+            audioPool.PlaySound(clipOpen, AudioSourcePool.SfxId.DoorOpen);
+
         }
     }
 }
