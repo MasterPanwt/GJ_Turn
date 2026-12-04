@@ -42,10 +42,10 @@ public class PlayerFadeController : MonoBehaviour
                 ChangeFadeProgress(Time.deltaTime / 2.4f);
             }
         }
-        ScreenEffectManager.Instance.SetEdgeWidth(fadeNum <= 50 ? fadeProgress * 0.15f / 2.5f : fadeProgress * 0.15f);
-        ScreenEffectManager.Instance.SetEdgeIntensity(fadeNum <= 50 ? fadeProgress * 0.5f / 2.5f : fadeProgress * 0.5f);
+        ScreenEffectManager.Instance.SetEdgeWidth(fadeNum < 45 ? fadeProgress * 0.15f / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f * 0.15f / 2.5f, 0.5f * 0.15f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress * 0.15f));
+        ScreenEffectManager.Instance.SetEdgeIntensity(fadeNum < 45 ? fadeProgress * 0.15f / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f * 0.15f / 2.5f, 0.5f * 0.15f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress * 0.15f));
         ui.XHZ_Image.fillAmount = fadeProgress;
-        tinnitusSource.volume = fadeNum <= 50 ? fadeProgress / 2.5f : fadeProgress;
+        tinnitusSource.volume = fadeNum < 45 ? fadeProgress / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f / 2.5f, 0.5f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress);
     }
 
     private void LateUpdate()
