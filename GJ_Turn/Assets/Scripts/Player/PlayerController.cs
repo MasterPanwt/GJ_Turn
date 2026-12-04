@@ -41,7 +41,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private SettingBGM footstepPlayer;
     [SerializeField] private AudioSource footstepSource;
     [SerializeField] private AudioClip footstepClip;
-    private AudioSourcePool audioPool;
     [SerializeField] private AudioClip flashBurstClip;
 
     private void Awake()
@@ -76,7 +75,6 @@ public class PlayerController : MonoBehaviour
                 col.enabled = false;
         }
         footstepSource.volume = 0.3f;
-        audioPool = FindAnyObjectByType<AudioSourcePool>();
     }
 
     private void Update()
@@ -135,7 +133,7 @@ public class PlayerController : MonoBehaviour
         dazzleTimer = Mathf.Clamp(dazzleTimer - Time.deltaTime, 0f, 0.4f);
         if (isFlashOn && batteryCnt > 0 && dazzleTimer == 0f && Input.GetKeyDown(KeyCode.Q))
         {
-            audioPool.PlaySound(flashBurstClip, AudioSourcePool.SfxId.FlashBurst);
+            AudioSourcePool.Instance.PlaySound(flashBurstClip, AudioSourcePool.SfxId.FlashBurst);
             ScreenEffectManager.Instance.ScreenFlash(0.3f, 0.02f, 0.38f);
             StartCoroutine(Dazzle());
             batteryCnt--;
@@ -227,22 +225,14 @@ public class PlayerController : MonoBehaviour
         flash.volumeIntensity = 0f;
     }
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += ResetPlayerAfterScene;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= ResetPlayerAfterScene;
-    }
-
     private IEnumerator PlayerDieRoutine()
     {
         SceneLoader.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
-        ScreenEffectManager.Instance.BlackscreenText("", 1f, 0f, 0f, 0f, 1f);
         yield return new WaitForSeconds(1f);
         onPlayerDie?.Invoke();
+        yield return new WaitForSeconds(1f);
+        isDead = false;
+        canMove = true;
     }
 
     public void PlayerDie()
@@ -258,17 +248,10 @@ public class PlayerController : MonoBehaviour
         anim.SetInteger("Vertical", -1);
         stateMachine.Init(moveState);
         transform.position = startPos;
-        isDead = false;
-        canMove = true;
         isFlashOn = false;
         batteryCnt = 0;
         dazzleTimer = 0f;
         flashAngle = 180f;
         currentFlashAngle = 180f;
-    }
-
-    public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
-    {
-        audioPool = FindAnyObjectByType<AudioSourcePool>();
     }
 }

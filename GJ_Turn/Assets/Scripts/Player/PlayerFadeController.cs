@@ -117,5 +117,6 @@ public class PlayerFadeController : MonoBehaviour
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
         ui = FindAnyObjectByType<XuHuaZhiUI>();
+        tinnitusPlayer.PlaySound(tinnitusClip);
     }
 }
