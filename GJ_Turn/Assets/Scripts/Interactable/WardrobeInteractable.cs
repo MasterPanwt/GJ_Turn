@@ -21,10 +21,13 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
     private bool haveSubmitLadder = false; //提及过梯子
     private bool haveLadder = false; //有梯子
 
+    public GameObject familyPhoto;
+
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
+        familyPhoto.SetActive(false);
     }
 
     public void Interact(PlayerInteractor player)
@@ -69,14 +72,14 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
         string[] strings1 = {name_1,name_1,name_1};
         string[] strings2 = {Text_2,Text_3,Text_4};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 3)
         );
     }
 
     private IEnumerator AfterSubmitLadderDialogue() //提交梯子后
     {
         string s1 = "衣柜";
-        string s2 = "上面什么都没有";
+        string s2 = "...";
         string[] strings1 = {s1};
         string[] strings2 = {s2};
         yield return StartCoroutine(
@@ -103,15 +106,12 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
         yield return new WaitForSecondsRealtime(5);
         //画面更新函数占位
         string s1 = "衣柜";
-        string s2 = "这上面什么都没有";
+        string s2 = "果然在上面呢";
         string[] strings1 = {s1};
         string[] strings2 = {s2};
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
-
-
-
-
+        familyPhoto.SetActive(true);
     }
 }
