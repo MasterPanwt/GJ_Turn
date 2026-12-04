@@ -6,9 +6,15 @@ using UnityEngine.Audio;
 
 public class FadeController : MonoBehaviour
 {
+    public enum FadeType
+    {
+        Normal, CantDefade, TriggerAfterDefade
+    }
+
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
 
+    public FadeType fadeType;
     SpriteRenderer sr;
     [SerializeField] private float fullduration = 1.2f;
     [Range(0f,1f)] public float progress = 0f;
@@ -102,7 +108,7 @@ public class FadeController : MonoBehaviour
     }
     public void Apply(float val)//改变不透明度
     {
-        if (val == 1f)
+        if (val == 1f && fadeType != FadeType.TriggerAfterDefade)
         {
             _collider.isTrigger = false;
         }

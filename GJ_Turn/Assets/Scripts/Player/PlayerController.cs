@@ -146,7 +146,10 @@ public class PlayerController : MonoBehaviour
             FadeController fc = target.GetComponent<FadeController>();
             if (IsInFlash(target.transform.position) && isFlashOn)
             {
-                fc.Rampto(1f);
+                if (fc.fadeType != FadeController.FadeType.CantDefade)
+                {
+                    fc.Rampto(1f);
+                }
             }
             else if (fc.progress != 1f) fc.Rampto(0f);//实现松手回退进度
             if (fc.progress == 1f)
