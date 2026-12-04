@@ -23,7 +23,7 @@ public class PlayerFadeController : MonoBehaviour
         cc = GetComponent<CapsuleCollider2D>();
         pc = GetComponent<PlayerController>();
         pi = GetComponentInChildren<PlayerInteractor>();
-        ui = FindAnyObjectByType<XuHuaZhiUI>();
+        ui = HUDManager.Instance.GetComponentInChildren<XuHuaZhiUI>();
         tinnitusPlayer.PlaySound(tinnitusClip);
     }
 
@@ -116,7 +116,6 @@ public class PlayerFadeController : MonoBehaviour
 
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
-        ui = FindAnyObjectByType<XuHuaZhiUI>();
         tinnitusPlayer.PlaySound(tinnitusClip);
     }
 }
