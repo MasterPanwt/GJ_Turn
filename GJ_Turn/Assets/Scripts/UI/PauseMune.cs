@@ -8,13 +8,13 @@ public class PauseMenu : MonoBehaviour
 
     public GameObject pausePanel; //暂停界面
 
-    public GameObject settingsPanel; //设置
-
     public GameObject audioSetting; //音量设置
 
     public string firstTurnSceneName;
 
     public string mainMune; //回到主菜单
+
+    private bool isPause;
 
     public static PauseMenu Instance {get ;private set;}
 
@@ -29,6 +29,7 @@ public class PauseMenu : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+        isPause = false;
         
     }
 
@@ -36,7 +37,11 @@ public class PauseMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            PauseGame();
+            if(!isPause)
+            {
+                PauseGame();
+                isPause = true;
+            }
         }
     }
 
@@ -50,7 +55,7 @@ public class PauseMenu : MonoBehaviour
     public void ResumeGame() //继续游戏
     {
         pausePanel.SetActive(false);
-
+        isPause = false;
         Time.timeScale = 1f;
     }
 
@@ -58,6 +63,8 @@ public class PauseMenu : MonoBehaviour
     {
         // 先恢复游戏时间 
         Time.timeScale = 1f; 
+        isPause = false;
+
         //加载场景名
         SceneManager.LoadScene(firstTurnSceneName);
 
@@ -72,7 +79,6 @@ public class PauseMenu : MonoBehaviour
     public void OpenAudioSettings() //打开音量设置
     {
         CloseAllPanel();
-        settingsPanel.SetActive(true);
         audioSetting.SetActive(true); //将这个物体激活
     }
     public void BackPauseMenu() //回到暂停
@@ -81,22 +87,17 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
     }
 
-    public void OpenSettings() //打开设置
-    {
-        settingsPanel.SetActive(true);
-        pausePanel.SetActive(false);
-    }
-
     private void CloseAllPanel () //关闭所有面板
     {
         pausePanel.SetActive(false);
-        settingsPanel.SetActive(false);
         audioSetting.SetActive(false);
     }
 
     public void ReloadGame()  //回到主菜单
     {
+        isPause = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMune);
+        CloseAllPanel ();
     }
 }
