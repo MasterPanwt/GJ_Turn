@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using System.IO;
 
 /*
 1. 判断当前是否获得通关道具
@@ -90,9 +90,11 @@ public class BedInteractable : MonoBehaviour, IInteractable
         );
         //上床音效占位
         AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
+        Debug.Log(SceneManager.GetActiveScene().buildIndex + 1);
+        Debug.Log(SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name);
 
         yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine
-        (SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name , 4)); //获取当前激活场景的下标的下一个场景
+        (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
         AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
 
@@ -113,5 +115,24 @@ public class BedInteractable : MonoBehaviour, IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
+    }
+
+    public static string GetNextSceneName()
+    {
+        int currentIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextIndex = currentIndex + 1;
+
+        // 1. 安全检查：防止索引越界
+        if (nextIndex >= SceneManager.sceneCountInBuildSettings)
+        {
+            Debug.LogWarning("已经是最后一个场景，没有下一个场景。");
+            return string.Empty;
+        }
+
+        // 2. 通过 SceneUtility 获取路径，再提取文件名（不含扩展名）
+        string scenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
+        string sceneName = Path.GetFileNameWithoutExtension(scenePath);
+
+        return sceneName;
     }
 }
