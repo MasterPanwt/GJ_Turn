@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 /*
@@ -24,8 +25,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
 
     //public string keyGameObjectName; //关键物品名
 
-    //新场景名
-    public string newSceneName;
+    //新场景名已经改为直接到下一个场景的函数了
+    //public string newSceneName;
 
     public AudioClip wakeUpClip;
     public AudioClip bedSleepClip;
@@ -90,7 +91,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
         //上床音效占位
         AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
 
-        yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine(newSceneName , 4));
+        yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine
+        (SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
         AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
 

@@ -57,9 +57,6 @@ public class SceneLoader : MonoBehaviour
 
         //淡入新场景
         yield return StartCoroutine(ScreenFader.Instance.FadeSceneIn());
-
-
-        
     }
 
     private void SetEnteringPosition(SceneEntrance entrance)
