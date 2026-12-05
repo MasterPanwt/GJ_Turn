@@ -368,6 +368,7 @@ GameObject:
   - component: {fileID: 8837968659770882370}
   - component: {fileID: 5383436324509955231}
   - component: {fileID: 5593104058743350746}
+  - component: {fileID: 224923613640591125}
   m_Layer: 5
   m_Name: Energy
   m_TagString: Untagged
@@ -432,3 +433,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &224923613640591125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9192423756159859789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59464a43383fcea488f962da29cf9523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  energyImage: {fileID: 5593104058743350746}
+  energySprite:
+  - {fileID: 21300000, guid: d7e17aad51160fe4890b1bd367b627c6, type: 3}
+  - {fileID: 21300000, guid: 3bee74403d3cddb4cb14194c52cdf3d4, type: 3}
+  - {fileID: 21300000, guid: 7acf47fc14ff10d47a50477cff5b5c39, type: 3}
+  - {fileID: 21300000, guid: e252b02efc25ca048be4be8b56f17c8e, type: 3}
