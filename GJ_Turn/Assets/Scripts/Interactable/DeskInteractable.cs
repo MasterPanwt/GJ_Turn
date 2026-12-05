@@ -50,7 +50,7 @@ public class DeskInteractable : MonoBehaviour,IInteractable
     private IEnumerator WithoutKnowPhotoDialogue() //不知道全家福的事
     {
         string s1 = "书桌";
-        string s2 = "不想写作业。。。真的不想。。真的。";
+        string s2 = "我以前这时候都是在写作业";
         string[] strings1 = {s1};
         string[] strings2 = {s2};
         yield return StartCoroutine(

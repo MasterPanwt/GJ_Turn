@@ -7,21 +7,21 @@ public class DoorEnemyController : MonoBehaviour
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
     public static FlashController flashController { get; private set; }
-    public DoorInteractable doorInteractable;
-    public bool isRegistered = false;
+    public DoorInteractable doorInteractable { get; private set; }
 
-    private void Start()
+    private void Awake()
     {
         if (player == null)
         {
             playerController = PlayerController.Instance;
             player = playerController.gameObject;
             flashController = playerController.GetComponentInChildren<FlashController>();
-        }
-        if (flashController != null && !isRegistered)
-        {
             flashController.onDazzle.AddListener(CheckDazzle);
-            isRegistered = true;
+        }
+        doorInteractable = GetComponentInParent<DoorInteractable>();
+        if(doorInteractable == null)
+        {
+            Debug.LogWarning("No DoorInteractable");
         }
     }
 
