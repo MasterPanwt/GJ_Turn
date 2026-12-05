@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
     public bool isDead { get; private set; } = false;
     public bool canMove = true;
     public bool isFlashOn = false;
-    private int batteryCnt = 0;
+    public int batteryCnt = 0;
     private float dazzleTimer = 0f;
     public UnityEvent onDazzle;
     public Vector2 moveInput { get; private set; }
