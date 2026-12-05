@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692612213317b6647b3a34bf229c00ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  source: {fileID: 4762063853245815218}
   BGMGroup: {fileID: -343998194653514054, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
 --- !u!82 &4762063853245815218
 AudioSource:
@@ -647,6 +648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692612213317b6647b3a34bf229c00ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  source: {fileID: 2848924064108048501}
   BGMGroup: {fileID: -343998194653514054, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
 --- !u!82 &2848924064108048501
 AudioSource:
