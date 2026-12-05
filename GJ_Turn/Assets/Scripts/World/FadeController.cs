@@ -13,6 +13,7 @@ public class FadeController : MonoBehaviour
 
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
+    public static FlashController flashController { get; private set; }
 
     public FadeType fadeType;
     SpriteRenderer sr;
@@ -47,7 +48,8 @@ public class FadeController : MonoBehaviour
     {
         playerController = PlayerController.Instance;
         player = playerController.gameObject;
-        playerController.AddTarget(this.gameObject);
+        flashController = playerController.GetComponentInChildren<FlashController>();
+        flashController.AddTarget(this.gameObject);
         Apply(progress);
     }
 
@@ -71,9 +73,9 @@ public class FadeController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (playerController != null)
+        if (flashController != null)
         {
-            playerController.DelTarget(this.gameObject);
+            flashController.DelTarget(this.gameObject);
         }
     }
     public void Rampto(float to)

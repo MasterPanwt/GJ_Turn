@@ -6,15 +6,17 @@ public class DoorEnemyController : MonoBehaviour
 {
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
+    public static FlashController flashController { get; private set; }
     public DoorInteractable doorInteractable { get; private set; }
 
     private void Awake()
     {
         if (player == null)
         {
-            player = GameObject.Find("Player");
-            playerController = player.GetComponent<PlayerController>();
-            playerController.onDazzle.AddListener(CheckDazzle);
+            playerController = PlayerController.Instance;
+            player = playerController.gameObject;
+            flashController = playerController.GetComponentInChildren<FlashController>();
+            flashController.onDazzle.AddListener(CheckDazzle);
         }
         doorInteractable = GetComponentInParent<DoorInteractable>();
         if(doorInteractable == null)
@@ -25,9 +27,9 @@ public class DoorEnemyController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (playerController != null)
+        if (flashController != null)
         {
-            playerController.onDazzle.AddListener(CheckDazzle);
+            flashController.onDazzle.AddListener(CheckDazzle);
         }
 
         doorInteractable.isLocked = true;
@@ -36,9 +38,9 @@ public class DoorEnemyController : MonoBehaviour
     private void OnDisable()
     {
         doorInteractable.isLocked = false;
-        if (playerController != null)
+        if (flashController != null)
         {
-            playerController.onDazzle.AddListener(CheckDazzle);
+            flashController.onDazzle.AddListener(CheckDazzle);
         }
     }
 
@@ -53,7 +55,7 @@ public class DoorEnemyController : MonoBehaviour
             return;
         }
         float targetAngle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg - 90f;
-        if (Mathf.Abs(Mathf.DeltaAngle(playerController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
+        if (Mathf.Abs(Mathf.DeltaAngle(flashController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
         {
             return;
         }
