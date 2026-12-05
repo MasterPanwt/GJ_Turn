@@ -80,7 +80,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
     private IEnumerator FinishedCoroutine()
     {
         string s1 = "床";
-        string s3 = "好困呀，睡一觉吧";
+        string s3 = "每天累得和牛马一样，奖励就是获得和死猪一样的睡眠吗？。。。先睡吧";
         string s4 = "起床了";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
@@ -108,7 +108,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
     private IEnumerator UnFinishedCoroutine()
     {
         string s1 = "床";
-        string s3 = "你似乎还有很多事没做";
+        string s3 = "我好像刚起床";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         //没收集到道具对话框
