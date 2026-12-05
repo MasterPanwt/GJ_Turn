@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 public class DialogueBox : MonoBehaviour
 {
     public static DialogueBox Instance {get ;private set;}
@@ -84,21 +85,21 @@ public class DialogueBox : MonoBehaviour
         Debug.Log("开始对话");
         isDialogue = true;
         dialoguePanel.SetActive(true);
-        player.GetComponent<PlayerController>().canMove = false;
-        InteractCheck.SetActive(false);
-        Interactor.SetActive(false);
-        HUD.SetActive(false);
-        Inventory.SetActive(false);
+        if(player != null)player.GetComponent<PlayerController>().canMove = false;
+        if(InteractCheck != null)InteractCheck.SetActive(false);
+        if(Interactor != null)Interactor.SetActive(false);
+        if(HUD != null)HUD.SetActive(false);
+        if(Inventory != null)Inventory.SetActive(false);
     }
     private void OpenAllUI()
     {
         Debug.Log("结束对话");
         isDialogue = false;
         dialoguePanel.SetActive(false);
-        player.GetComponent<PlayerController>().canMove = true;
-        InteractCheck.SetActive(true);
-        Interactor.SetActive(true);
-        HUD.SetActive(true);
-        Inventory.SetActive(true);
+        if(player != null)player.GetComponent<PlayerController>().canMove = true;
+        if(InteractCheck != null)InteractCheck.SetActive(true);
+        if(Interactor != null)Interactor.SetActive(true);
+        if(HUD != null)HUD.SetActive(true);
+        if(Inventory != null)Inventory.SetActive(true);
     }
 }
