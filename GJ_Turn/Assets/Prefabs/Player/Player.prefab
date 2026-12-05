@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692612213317b6647b3a34bf229c00ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BGMGroup: {fileID: -5041184022875220282, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
+  BGMGroup: {fileID: -343998194653514054, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
 --- !u!82 &4762063853245815218
 AudioSource:
   m_ObjectHideFlags: 0
@@ -177,12 +177,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3901281210063535435}
-  - {fileID: 231828034222667192}
   - {fileID: 3985990504833734878}
   - {fileID: 6481750381299579340}
   - {fileID: 5021580806035157855}
   - {fileID: 970540403763464970}
+  - {fileID: 9054102902861177776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3727584726673385826
@@ -359,18 +358,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4459786840881368471}
+        m_TargetAssemblyTypeName: FlashController, Assembly-CSharp
+        m_MethodName: ResetFlash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   moveSpeed: 6
   canMove: 1
-  isFlashOn: 0
-  onDazzle:
-    m_PersistentCalls:
-      m_Calls: []
-  flash: {fileID: 7747959399714169522}
-  spotlight: {fileID: 2981423872320524541}
   footstepPlayer: {fileID: 4416695175189053969}
   footstepSource: {fileID: 2848924064108048501}
   footstepClip: {fileID: 8300000, guid: c53cf673ce2423e4f9f3b0e33f19cbd1, type: 3}
-  flashBurstClip: {fileID: 8300000, guid: 1451a107e426ff2479a3e242a2cf07e6, type: 3}
 --- !u!114 &5061869750918086411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -387,6 +391,60 @@ MonoBehaviour:
   tinnitusPlayer: {fileID: 2969006703180201640}
   tinnitusSource: {fileID: 4762063853245815218}
   tinnitusClip: {fileID: 8300000, guid: 9fee1f5dce7e77547a0812893d651c8b, type: 3}
+--- !u!1 &1594367093925688069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9054102902861177776}
+  - component: {fileID: 4459786840881368471}
+  m_Layer: 0
+  m_Name: Flashlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9054102902861177776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1594367093925688069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3901281210063535435}
+  - {fileID: 231828034222667192}
+  m_Father: {fileID: 7451917106032879775}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4459786840881368471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1594367093925688069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6739f68f5950c42469f2a0ab861acf5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isFlashOn: 0
+  batteryCnt: 0
+  onDazzle:
+    m_PersistentCalls:
+      m_Calls: []
+  flash: {fileID: 7747959399714169522}
+  spotlight: {fileID: 2981423872320524541}
+  flashBurstClip: {fileID: 8300000, guid: 1451a107e426ff2479a3e242a2cf07e6, type: 3}
 --- !u!1 &2106288232330705781
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,12 +470,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2106288232330705781}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: 0, y: -0.35, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalPosition: {x: 0, y: -0.34999996, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7451917106032879775}
+  m_Father: {fileID: 9054102902861177776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!114 &2981423872320524541
 MonoBehaviour:
@@ -589,7 +647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692612213317b6647b3a34bf229c00ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BGMGroup: {fileID: -5041184022875220282, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
+  BGMGroup: {fileID: -343998194653514054, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
 --- !u!82 &2848924064108048501
 AudioSource:
   m_ObjectHideFlags: 0
@@ -788,12 +846,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6255911703462927576}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.35, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.34999996, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7451917106032879775}
+  m_Father: {fileID: 9054102902861177776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7747959399714169522
 MonoBehaviour:

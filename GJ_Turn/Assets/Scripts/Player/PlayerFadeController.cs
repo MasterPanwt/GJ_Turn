@@ -16,6 +16,7 @@ public class PlayerFadeController : MonoBehaviour
     [SerializeField] private AudioSource tinnitusSource;
     [SerializeField] private AudioClip tinnitusClip;
     private readonly List<FadeController> fadeControllers = new List<FadeController>();
+    private bool isFirstLoadScene = true;
 
     private void Start()
     {
@@ -116,6 +117,11 @@ public class PlayerFadeController : MonoBehaviour
 
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
+        if (isFirstLoadScene)
+        {
+            isFirstLoadScene = false;
+            return;
+        }
         tinnitusPlayer.PlaySound(tinnitusClip);
     }
 }

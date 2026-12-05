@@ -8,20 +8,22 @@ public class Mirror : MonoBehaviour
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
     public static PlayerFadeController playerFadeController { get; private set; }
+    public static FlashController flashController { get; private set; }
 
     private void Start()
     {
         if (player == null)
         {
-            player = GameObject.Find("Player");
-            playerController = player.GetComponent<PlayerController>();
-            playerFadeController = player.GetComponent<PlayerFadeController>();
+            playerController = PlayerController.Instance;
+            player = playerController.gameObject;
+            playerFadeController = playerController.GetComponent<PlayerFadeController>();
+            flashController = playerController.GetComponentInChildren<FlashController>();
         }
     }
 
     private void Update()
     {
-        if (!playerController.isFlashOn)
+        if (!flashController.isFlashOn)
         {
             return;
         }
@@ -38,7 +40,7 @@ public class Mirror : MonoBehaviour
             return;
         }
         float targetAngle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg - 90f;
-        if (Mathf.Abs(Mathf.DeltaAngle(playerController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
+        if (Mathf.Abs(Mathf.DeltaAngle(flashController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
         {
             return;
         }

@@ -6,6 +6,7 @@ public class EnemyController : MonoBehaviour
 {
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
+    public static FlashController flashController { get; private set; }
     private bool isRegistered = false;
 
     private void Start()
@@ -14,28 +15,29 @@ public class EnemyController : MonoBehaviour
         {
             playerController = PlayerController.Instance;
             player = playerController.gameObject;
+            flashController = playerController.GetComponentInChildren<FlashController>();
         }
-        if (playerController != null && !isRegistered)
+        if (flashController != null && !isRegistered)
         {
-            playerController.onDazzle.AddListener(CheckDazzle);
+            flashController.onDazzle.AddListener(CheckDazzle);
             isRegistered = true;
         }
     }
 
     private void OnEnable()
     {
-        if (playerController != null && !isRegistered)
+        if (flashController != null && !isRegistered)
         {
-            playerController.onDazzle.AddListener(CheckDazzle);
+            flashController.onDazzle.AddListener(CheckDazzle);
             isRegistered = true;
         }
     }
 
     private void OnDisable()
     {
-        if (playerController != null)
+        if (flashController != null)
         {
-            playerController.onDazzle.RemoveListener(CheckDazzle);
+            flashController.onDazzle.RemoveListener(CheckDazzle);
         }
     }
 
@@ -50,7 +52,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         float targetAngle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg - 90f;
-        if (Mathf.Abs(Mathf.DeltaAngle(playerController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
+        if (Mathf.Abs(Mathf.DeltaAngle(flashController.GetCurrentFlashAngle(), targetAngle)) > 27.5f)
         {
             return;
         }
