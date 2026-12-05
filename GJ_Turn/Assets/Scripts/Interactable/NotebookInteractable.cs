@@ -78,6 +78,8 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
     private void Sumbit3() 
     {
         StartCoroutine(DialogueCoroutine3());
+        //同步更新ui
+        CollectManager.Instance.NextImage();
         bed.GetComponent<BedInteractable>().canFinish = true; //可以结束这一天
 
 

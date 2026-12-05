@@ -13,7 +13,7 @@ public class XuHuaZhiUI : MonoBehaviour
 
     public float healDuration = 2f;
 
-    bool isHeal;
+    //bool isHeal;
 
     void Start()
     {
@@ -47,7 +47,7 @@ public class XuHuaZhiUI : MonoBehaviour
             yield return null;
             
         }
-        isHeal = false;
+        //isHeal = false;
     }
     void Update()
     {

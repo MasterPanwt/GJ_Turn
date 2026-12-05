@@ -28,8 +28,8 @@ public class PlayerInteractor : MonoBehaviour
     {
         IInteractable hit = TryGetInteractable();
 
-        // 如果得到最近可交互物，就执行交互方法
-        if (hit != null && canInteract)
+        // 如果得到最近可交互物，就执行交互方法,或者是手电
+        if (hit != null && (canInteract || hit.Collider.gameObject.name == "Flashlight"))
         {
             interactPanel.SetActive(true);
             interactPanel.transform.position = 
@@ -75,6 +75,5 @@ public class PlayerInteractor : MonoBehaviour
     {
         interactPanel.SetActive(false);
     }
-    
 
 }

@@ -90,8 +90,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
         );
         //上床音效占位
         AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
-        Debug.Log(SceneManager.GetActiveScene().buildIndex + 1);
-        Debug.Log(SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name);
+        //Debug.Log(SceneManager.GetActiveScene().buildIndex + 1);
+        //Debug.Log(SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name);
 
         yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine
         (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景

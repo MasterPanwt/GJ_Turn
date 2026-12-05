@@ -12,13 +12,13 @@ public class SettingBGM : MonoBehaviour
         AmbBathroom  ,   // 浴室滴水/管道
     }
 
-    private AudioSource source;
+    public AudioSource source;
 
     [SerializeField] AudioMixerGroup BGMGroup;
 
     void Start()
     {
-        source = transform.GetComponent<AudioSource>();
+        //source = gameObject.GetComponent<AudioSource>();
 
     }
     public void PlaySound(AudioClip clip)
