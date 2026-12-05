@@ -6,22 +6,28 @@ public class EnemyController : MonoBehaviour
 {
     public static GameObject player { get; private set; }
     public static PlayerController playerController { get; private set; }
+    private bool isRegistered = false;
 
     private void Start()
     {
         if (player == null)
         {
-            player = GameObject.Find("Player");
-            playerController = player.GetComponent<PlayerController>();
+            playerController = PlayerController.Instance;
+            player = playerController.gameObject;
+        }
+        if (playerController != null && !isRegistered)
+        {
             playerController.onDazzle.AddListener(CheckDazzle);
+            isRegistered = true;
         }
     }
 
     private void OnEnable()
     {
-        if (playerController != null)
+        if (playerController != null && !isRegistered)
         {
             playerController.onDazzle.AddListener(CheckDazzle);
+            isRegistered = true;
         }
     }
 
@@ -29,7 +35,7 @@ public class EnemyController : MonoBehaviour
     {
         if (playerController != null)
         {
-            playerController.onDazzle.AddListener(CheckDazzle);
+            playerController.onDazzle.RemoveListener(CheckDazzle);
         }
     }
 
