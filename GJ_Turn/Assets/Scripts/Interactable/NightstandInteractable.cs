@@ -20,14 +20,11 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
     public bool haveSubmitFamilyPhoto = false;
 
     public bool isFirst = true;
-
-    public GameObject familyPhoto;
     public void Awake()
     {
         photo.SetActive(false); 
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
-        familyPhoto.SetActive(false);
     }
 
     public void Interact(PlayerInteractor player)
@@ -96,7 +93,6 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
 
         yield return StartCoroutine(HavePhotoDialogue());
         haveSubmitFamilyPhoto = true;
-        familyPhoto.SetActive(true);
 
     }
 
