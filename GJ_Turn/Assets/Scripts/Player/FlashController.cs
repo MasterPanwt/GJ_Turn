@@ -53,7 +53,6 @@ public class FlashController : MonoBehaviour
                 }
             }
             isFlashPicked = tmp;
-            ≤‚ ‘ ±◊¢ ÕµÙ¡À
             if (isFlashPicked)
             {
                 isFlashOn = !isFlashOn;
