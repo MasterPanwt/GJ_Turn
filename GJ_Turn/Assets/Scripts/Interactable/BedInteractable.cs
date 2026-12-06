@@ -79,7 +79,6 @@ public class BedInteractable : MonoBehaviour, IInteractable
     }
     private IEnumerator FinishedCoroutine()
     {
-        canFinish = false;
         string s1 = "床";
         string s3 = "好困呀，睡一觉吧";
         string s4 = "起床了";
@@ -98,6 +97,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
         AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
+
 
         //起床对话框
         yield return StartCoroutine(

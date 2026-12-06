@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
 
 public class ItemInBackPack : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class ItemInBackPack : MonoBehaviour
     public GameObject submitBotton;
 
     public bool canDestory = true;
+
+    public Action SumbmitAction;
 
 
 
@@ -78,6 +81,16 @@ public class ItemInBackPack : MonoBehaviour
             Debug.Log("这个格子是空");
         }
         setSubmitObject(); //设置了交互的物体
+
+
+        //如果这个物品是电池Battery
+
+        if(this.name == "Battery" )
+        {
+            SubmitBotton.Instance.submitObjectName = this.name;
+            submitBotton.SetActive(true);//是： 弹出是否确实使用
+            BackPackManager.Instance.SubmitItem("Battery", SumbmitAction);
+        }
     }
 
     public void OutBackPack()

@@ -17,7 +17,7 @@ public class UniversalPickUp : MonoBehaviour, IInteractable
     }
     public void Start()
     {
-        audioPool = FindFirstObjectByType<AudioSourcePool>();
+        audioPool = AudioSourcePool.Instance;
     }
     public void Interact(PlayerInteractor player)
     {

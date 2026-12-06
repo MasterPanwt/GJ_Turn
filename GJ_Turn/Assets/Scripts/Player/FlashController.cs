@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 
 public class FlashController : MonoBehaviour
 {
-    public bool isFlashPicked = false;
+    private bool isFlashPicked = false;
     public bool isFlashOn = false;
     public int batteryCnt = 0;
     private float dazzleTimer = 0f;

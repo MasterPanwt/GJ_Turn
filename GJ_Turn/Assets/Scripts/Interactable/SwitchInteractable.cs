@@ -38,7 +38,7 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
     }
     public void Start()
     {
-        audioPool = FindFirstObjectByType<AudioSourcePool>();
+        audioPool = AudioSourcePool.Instance;
         if (!isLightOn) globalLight.intensity = 0f;
         else globalLight.intensity = 0.8f;
     }

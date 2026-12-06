@@ -24,20 +24,16 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
 
     private int n ;
 
-    public BedInteractable bed; //睡觉的床的出口拖入
+    public GameObject bed; //睡觉的床的出口拖入
 
     public void Awake()
     {
-        //gameObject.layer = LayerMask.NameToLayer("Interactable");
+        gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
         isFirst = true;
         n = 0; //这是判断提交了几次
     }
 
-    public void Start()
-    {
-        bed = FindFirstObjectByType<BedInteractable>();
-    }
     public void Interact(PlayerInteractor player)
     {
         if(isFirst)
@@ -84,7 +80,7 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
         StartCoroutine(DialogueCoroutine3());
         //同步更新ui
         CollectManager.Instance.NextImage();
-        bed.canFinish = true; //可以结束这一天
+        bed.GetComponent<BedInteractable>().canFinish = true; //可以结束这一天
 
 
         //SubmitBotton.Instance.isSubmitOBJs = false ; //提交状态设置回去

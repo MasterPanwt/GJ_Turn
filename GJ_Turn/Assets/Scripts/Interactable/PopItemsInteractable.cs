@@ -30,7 +30,7 @@ public class PopItemsInteractable : MonoBehaviour, IInteractable
     }
     public void Start()
     {
-        audioPool = FindFirstObjectByType<AudioSourcePool>();
+        audioPool = AudioSourcePool.Instance;
         item.gameObject.SetActive(false);
     }
     public void Interact(PlayerInteractor player)

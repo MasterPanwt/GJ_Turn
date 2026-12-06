@@ -20,18 +20,28 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
 {
     public Collider2D Collider { get; private set; }
 
-    public bool canPickUpItem = false;
+     public bool canPickUpItem = false;
+
+    public string LastRoom;
 
     public bool isFirst = true;
 
+    public AudioClip wakeUpClip;
+    [Header("第一次对话框内容")]
+
     [SerializeField] public string[] firstText; 
     [SerializeField] public string[] firstName; 
+    [Header("提交日记后对话框内容")]
 
     [SerializeField] public string[] Text2; 
     [SerializeField] public string[] Name2; 
+    [Header("提交全家福后的对话框内容")]
 
     [SerializeField] public string[] Text3; 
     [SerializeField] public string[] Name3; 
+    [Header("起床对话框内容")]
+    [SerializeField] public string[] Text4; 
+    [SerializeField] public string[] Name4;
 
     public void Start()
     {
@@ -44,13 +54,11 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
         //提示要提交证据
         if(isFirst)
         {
-            StartCoroutine(Dialogue1()); 
+            
             isFirst = false;
         }
-        else
-        {
-            StartCoroutine(Dialogue3()); 
-        }
+
+        StartCoroutine(Dialogue1()); 
     }
 
     private IEnumerator Dialogue1()
@@ -78,5 +86,11 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     private IEnumerator Dialogue3()
     {
         yield return DialogueBox.Instance.SetDialogueBox(Name3,Text3,Name3.Length);
+        //- 渐白屏->
+        //yield return ScreenEffectManager.Instance.ScreenFlash(1, 2,2);
+        // - 屏幕恢复+起床音频+对话框
+        AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
+	    // - 转到最后一个场景->
+        SceneLoader.Instance.TransitionToScene(LastRoom, 4 , Name4 ,Text4);
     }
 }

@@ -35,9 +35,21 @@ public class PauseMenu : MonoBehaviour
 
     void Update()  //判断是否停止
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))  //其他界面是退出对应界面
         {
-            if(!isPause)
+            if(BackPackManager.Instance.backPackPanel.activeInHierarchy)
+            {
+                BackPackManager.Instance.CloseBackPack();
+            }
+            else if(DecodePanelManager.Instance.DecodePanel.activeInHierarchy)
+            {
+                DecodePanelManager.Instance.CloseDecodePanel();
+            }
+            else if(CollectManager.Instance.introPanel.activeInHierarchy)
+            {
+                CollectManager.Instance.OpenIntroPanel();
+            }
+            else if(!isPause)
             {
                 PauseGame();
                 isPause = true;

@@ -26,14 +26,14 @@ public class SceneLoader : MonoBehaviour
 
     //加载新场景
 
-    public void TransitionToScene(string sceneName)
+    public void TransitionToScene(string sceneName , float _duration = 1 ,string[] _name = null, string[] _text = null)
     {
 
-        StartCoroutine(TransitionCoroutine(sceneName));
+        StartCoroutine(TransitionCoroutine(sceneName , _duration ,_name , _text));
         
     }
 
-    public IEnumerator TransitionCoroutine(string newSceneName , float _duration = 1)
+    public IEnumerator TransitionCoroutine(string newSceneName , float _duration = 1 ,string[] _name = null, string[] _text = null )
     {
         //保存所有持久化数据
 
@@ -59,6 +59,11 @@ public class SceneLoader : MonoBehaviour
         //淡入新场景
         //yield return StartCoroutine(ScreenFader.Instance.FadeSceneIn());
         yield return ScreenEffectManager.Instance.ScreenFadeTrans(Color.black, 0f, 1f).WaitForCompletion();
+
+        if(_text != null && _name != null) //选择是否开始对话框
+        {
+            yield return DialogueBox.Instance.SetDialogueBox(_name , _text , _name.Length);
+        }
     }
 
     private void SetEnteringPosition(SceneEntrance entrance)

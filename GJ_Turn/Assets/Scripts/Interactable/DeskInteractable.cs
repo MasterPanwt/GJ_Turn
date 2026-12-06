@@ -16,8 +16,6 @@ public class DeskInteractable : MonoBehaviour,IInteractable
 {
     public GameObject Nightstand; //获取脚本，判断是否提交全家福,将放全家福的床头柜放入
 
-    public BedInteractable bed;
-
     public Collider2D Collider { get; private set; }
 
     public void Awake()
@@ -71,7 +69,6 @@ public class DeskInteractable : MonoBehaviour,IInteractable
         );
         ScreenEffectManager.Instance.BlackscreenText("写了一段时间作业", 1, 1 , 1, 1, 1);
         yield return new WaitForSecondsRealtime(4);        
-        bed.canFinish = true;
     }
 
 
