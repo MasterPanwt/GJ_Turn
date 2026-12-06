@@ -21,8 +21,6 @@ public class ItemInBackPack : MonoBehaviour
 
     public bool canDestory = true;
 
-    public Action SumbmitAction;
-
 
 
 
@@ -89,7 +87,7 @@ public class ItemInBackPack : MonoBehaviour
         {
             SubmitBotton.Instance.submitObjectName = this.name;
             submitBotton.SetActive(true);//是： 弹出是否确实使用
-            BackPackManager.Instance.SubmitItem("Battery", SumbmitAction);
+            BackPackManager.Instance.SubmitItem("Battery", SumbmitAction , false); //使用电池，且不关闭介绍界面
         }
     }
 
@@ -106,6 +104,10 @@ public class ItemInBackPack : MonoBehaviour
             BackPackUI.Instance.SwapItem();
         }
         
+    }
+    public void SumbmitAction()
+    {
+        Debug.Log("这是电池专用函数");
     }
 
 }
