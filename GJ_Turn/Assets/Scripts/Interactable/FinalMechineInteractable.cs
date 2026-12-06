@@ -29,19 +29,19 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     public AudioClip wakeUpClip;
     [Header("第一次对话框内容")]
 
-    [SerializeField] public string[] firstText; 
     [SerializeField] public string[] firstName; 
+    [SerializeField] public string[] firstText; 
     [Header("提交日记后对话框内容")]
 
-    [SerializeField] public string[] Text2; 
     [SerializeField] public string[] Name2; 
+    [SerializeField] public string[] Text2; 
     [Header("提交全家福后的对话框内容")]
 
-    [SerializeField] public string[] Text3; 
     [SerializeField] public string[] Name3; 
+    [SerializeField] public string[] Text3; 
     [Header("起床对话框内容")]
-    [SerializeField] public string[] Text4; 
-    [SerializeField] public string[] Name4;
+    [SerializeField] public string[] Name4; 
+    [SerializeField] public string[] Text4;
 
     public void Start()
     {
@@ -64,7 +64,7 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     private IEnumerator Dialogue1()
     {
         yield return DialogueBox.Instance.SetDialogueBox(firstName,firstText,firstName.Length);
-        BackPackManager.Instance.SubmitItem("日记" , Interact1);
+        BackPackManager.Instance.SubmitItem("notebook" , Interact1);
     }
 
     public void Interact1()

@@ -10762,7 +10762,7 @@ MonoBehaviour:
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: -1460
+  m_InstanceId: -140886
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -10776,11 +10776,11 @@ GameObject:
   m_Component:
   - component: {fileID: 3472865547717357470}
   - component: {fileID: 7499354763857998027}
-  - component: {fileID: 628192290425313624}
   - component: {fileID: 7021277752322911320}
   - component: {fileID: 2415505230855227247}
+  - component: {fileID: 8752781015043516503}
   m_Layer: 0
-  m_Name: photo
+  m_Name: familyPhoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10853,24 +10853,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &628192290425313624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 807828866338208423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03edfb956a1578c4c8770cc1c7baa810, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioPool: {fileID: 0}
-  clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
-  Name:
-  - "\u4E3B\u89D2"
-  Text:
-  - "\u5E26\u4E0A\u4E86\u5168\u5BB6\u798F"
 --- !u!61 &7021277752322911320
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10931,6 +10913,28 @@ MonoBehaviour:
   ItemName: 
   Data: 
   sprite: {fileID: 0}
+--- !u!114 &8752781015043516503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807828866338208423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de3577e123f3a6744867b22f231032f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
+  Name1:
+  - 1
+  Text1:
+  - 1
+  Name2:
+  - 2
+  Text2:
+  - 2
+  finalMechine: {fileID: 5802042055114076578}
 --- !u!1 &932350930330650052
 GameObject:
   m_ObjectHideFlags: 0
@@ -11428,6 +11432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30f4682dceb0d6542a57d9e379c71d65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  doorInteractable: {fileID: 3720416377357010554}
 --- !u!114 &2553128821420480094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12255,8 +12260,8 @@ GameObject:
   - component: {fileID: 5677698939655387820}
   - component: {fileID: 2127091369952760197}
   - component: {fileID: 5864117349427021618}
-  - component: {fileID: 5872041319273758145}
   - component: {fileID: 7378113215180247203}
+  - component: {fileID: 6714612581824289940}
   m_Layer: 0
   m_Name: notebook
   m_TagString: Untagged
@@ -12376,24 +12381,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.3753024, y: 1.5348186}
   m_EdgeRadius: 0
---- !u!114 &5872041319273758145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2343377938388116187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03edfb956a1578c4c8770cc1c7baa810, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioPool: {fileID: 0}
-  clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
-  Name:
-  - "\u4E3B\u89D2"
-  Text:
-  - "\u628A\u65E5\u8BB0\u5E26\u4E0A\u5427"
 --- !u!114 &7378113215180247203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12409,6 +12396,30 @@ MonoBehaviour:
   ItemName: 
   Data: 
   sprite: {fileID: 0}
+--- !u!114 &6714612581824289940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2343377938388116187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de3577e123f3a6744867b22f231032f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
+  Name1:
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  Text1:
+  - "\u6628\u5929\u7A81\u7136\u51FA\u73B0\u7684\u65E5\u8BB0\u672C"
+  - "\u73B0\u5728\u770B\u6765\u771F\u7684\u597D\u7F9E\u803B\u5440\u3002\u3002\u3002"
+  Name2:
+  - "\u4E3B\u89D2"
+  Text2:
+  - "\u8FD9\u4E2A\u53EF\u4EE5\u5F53\u6211\u5B58\u5728\u7684\u8BC1\u660E\u5417\uFF1F"
+  finalMechine: {fileID: 5802042055114076578}
 --- !u!1 &2443366028428217707
 GameObject:
   m_ObjectHideFlags: 0
@@ -14155,6 +14166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30f4682dceb0d6542a57d9e379c71d65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  doorInteractable: {fileID: 0}
 --- !u!1 &3335081586628304441
 GameObject:
   m_ObjectHideFlags: 0
@@ -14225,7 +14237,7 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0
+  m_PointLightInnerRadius: 0.1685815
   m_PointLightOuterRadius: 3
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
@@ -19862,6 +19874,7 @@ GameObject:
   - component: {fileID: 8009592082782797349}
   - component: {fileID: 3175482165079783945}
   - component: {fileID: 848854706213565607}
+  - component: {fileID: 1738932861334459089}
   m_Layer: 0
   m_Name: bathtub
   m_TagString: SpecialFadeObject
@@ -19926,7 +19939,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: 3034bb597e6396b4bad22c080cefa781, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.5882353, b: 1, a: 0.5019608}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -20014,6 +20027,56 @@ MonoBehaviour:
   fadeType: 1
   fullduration: 1.2
   progress: 0
+--- !u!114 &1738932861334459089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643186321379730134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 1
+  m_LightType: 2
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.5882353, b: 1, a: 0.5019608}
+  m_Intensity: 1
+  m_LightVolumeIntensity: 1
+  m_LightVolumeIntensityEnabled: 0
+  m_ApplyToSortingLayers: 0000000009811ad145a5f337b708ddf3
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowIntensityEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1 &5802042055114076578
 GameObject:
   m_ObjectHideFlags: 0
@@ -20025,6 +20088,7 @@ GameObject:
   - component: {fileID: 8307242399803896481}
   - component: {fileID: 1790305262973332798}
   - component: {fileID: 1080342729678132345}
+  - component: {fileID: 5032321591072617473}
   m_Layer: 0
   m_Name: FinalMechine
   m_TagString: Untagged
@@ -20131,7 +20195,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.06424332}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -20142,8 +20206,72 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.125, y: 0.8125}
+  m_Size: {x: 1.125, y: 0.94098663}
   m_EdgeRadius: 0
+--- !u!114 &5032321591072617473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5802042055114076578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea616b15dbf86794597401b3ccb12ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canPickUpItem: 0
+  LastRoom: _SandBox
+  isFirst: 1
+  wakeUpClip: {fileID: 8300000, guid: e1940c7320610234a8ca95eb57cc8eda, type: 3}
+  firstName:
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  firstText:
+  - "\u6211\u5B58\u5728\u7684\u8BC1\u660E\uFF1F"
+  - "\u6211\u88AB\u7231\u7684\u8BC1\u660E\uFF1F"
+  - "\u8BA9\u6211\u5E26\u7740\u8FD9\u4E24\u4E2A\u4E1C\u897F\u8FC7\u6765\u3002\u3002\u3002"
+  Name2:
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  Text2:
+  - "\u65E5\u8BB0"
+  - "\u867D\u7136\u6211\u4E0D\u8D77\u773C"
+  - "\u5728\u5B66\u6821\u4E5F\u662F\u4E2A\u8FB9\u7F18\u4EBA"
+  - "\u4E5F\u6CA1\u4EC0\u4E48\u670B\u53CB\u3002\u3002\u3002"
+  - "\u4F46\u4E00\u5B9A\u4E0D\u4F1A\u5FD8\u8BB0\u6211\u7684"
+  - "\u662F\u6211\u7684\u65E5\u8BB0\uFF1F"
+  - "\u4E0D\u5BF9\uFF0C\u662F\u6211\u81EA\u5DF1\u5427\uFF1F"
+  Name3:
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  Text3:
+  - "\u5168\u5BB6\u798F"
+  - "\u5373\u4F7F\u662F\u666E\u666E\u901A\u901A\u7684\u4E00\u5BB6"
+  - "\u52A0\u4E0A\u6734\u7D20\u7684\u6211"
+  - "\u770B\u4E0A\u53BB\u4E5F\u5F88\u5E78\u798F\u561B"
+  - "\u6240\u8C13\u88AB\u7231\u7684\u8BC1\u660E"
+  - "\u4E0D\u662F\u8FD9\u5168\u5BB6\u798F"
+  - "\u800C\u662F\u6211\u5FC3\u91CC\u88AB\u7231\u7740\u60F3\u6CD5\u5427\uFF1F"
+  Name4:
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
+  Text4:
+  - "\u5C0F\u900F\u660E\u7684\u6211"
+  - "\u4ECA\u5929\u4E5F\u4E0D\u662F\u5F88\u60F3\u5199\u4F5C\u4E1A"
+  - "\u4F46\u662F\u4E5F\u6CA1\u4EC0\u4E48\u4E0D\u597D\u5427\uFF1F"
 --- !u!1 &5856440867673101065
 GameObject:
   m_ObjectHideFlags: 0
