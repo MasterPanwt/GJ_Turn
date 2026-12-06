@@ -15,6 +15,16 @@ public class EnergyUI : MonoBehaviour
         energyImage.sprite = energySprite[EnergyCount];
     }
 
-
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
 
 }

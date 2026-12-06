@@ -31,6 +31,11 @@ public class ItemInBackPack : MonoBehaviour
         itemName = this.name;
         
         sprite = gameObject.GetComponent<Image>().sprite;
+
+        SumbmitAction = () =>
+        {
+            PlayerController.Instance.GetComponentInChildren<FlashController>().batteryCnt = 3;
+        };
     }
 
     //提交物品执行流程
