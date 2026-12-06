@@ -94,7 +94,7 @@ public class ItemInBackPack : MonoBehaviour
         {
             SubmitBotton.Instance.submitObjectName = this.name;
             submitBotton.SetActive(true);//是： 弹出是否确实使用
-            BackPackManager.Instance.SubmitItem("Battery", SumbmitAction);
+            BackPackManager.Instance.SubmitItem("Battery", SumbmitAction , false);
         }
     }
 

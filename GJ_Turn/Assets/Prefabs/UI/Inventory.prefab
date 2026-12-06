@@ -2067,7 +2067,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 453333269974035286}
         m_TargetAssemblyTypeName: BackPackManager, Assembly-CSharp
-        m_MethodName: OpenBackPack
+        m_MethodName: BackPackBotton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

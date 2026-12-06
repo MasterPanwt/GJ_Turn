@@ -54,20 +54,24 @@ public class BackPackManager : MonoBehaviour
     }
 
     //判断是否主动打开背包
+
     public void OpenBackPack()
+    {
+        IntroPanel.SetActive(false);
+        backPackPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void BackPackBotton()
     {
         if(!backPackPanel.activeInHierarchy) //背包没被打开
         {
-            IntroPanel.SetActive(false);
-            backPackPanel.SetActive(true);
-            Time.timeScale = 0f;
+            OpenBackPack();
         }
         else
         {
             CloseBackPack();
         }
-
-        
     }
 
     //关闭背包
@@ -78,7 +82,7 @@ public class BackPackManager : MonoBehaviour
     }
     
     //第一个参数为检查提交对象的名字，第二个是判断成功执行的函数
-    public void SubmitItem(string _checkName , Action _action)
+    public void SubmitItem(string _checkName , Action _action , bool _openBack = true)
     {
         //Debug.Log("将提交状态设置为" + _isSubmitOBJs);
         Debug.Log("要提交的物体是" + _checkName);
@@ -86,7 +90,11 @@ public class BackPackManager : MonoBehaviour
         SubmitBotton.Instance.checkName = _checkName; //将要比较的名字写在这
         SubmitBotton.Instance.onConfirm = _action; //将提交成功后要执行的函数写在这
         //SubmitBotton.Instance.isSubmitOBJs = _isSubmitOBJs ; //提交状态设置回去
-        OpenBackPack();  //打开背包
+        if(_openBack)
+        {
+            OpenBackPack();  //打开背包
+        }
+        
     }
 
 }
