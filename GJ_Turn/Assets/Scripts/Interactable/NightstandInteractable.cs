@@ -14,6 +14,7 @@ using UnityEngine;
 public class NightstandInteractable : MonoBehaviour,IInteractable
 {
     public Collider2D Collider { get; private set; }
+    public GameObject photo;
 
     private bool haveFamilyPhoto = false;
     public bool haveSubmitFamilyPhoto = false;
@@ -21,6 +22,7 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
     public bool isFirst = true;
     public void Awake()
     {
+        photo.SetActive(false); 
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
     }
@@ -97,12 +99,13 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
     private IEnumerator HavePhotoDialogue()
     {
         string s1 = "全家福";
-        string s2 = "这份全家福看着心里暖暖的（具体文案没给我后面再加）";
+        string s2 = "总算是把全家福挂上了，感觉好像做了一堆没什么意义的事情";
         string[] strings1 = {s1};
         string[] strings2 = {s2};
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
+        photo.SetActive(true);
     }
 
 

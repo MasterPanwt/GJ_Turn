@@ -79,6 +79,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
     }
     private IEnumerator FinishedCoroutine()
     {
+        canFinish = false;
         string s1 = "床";
         string s3 = "好困呀，睡一觉吧";
         string s4 = "起床了";

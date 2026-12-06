@@ -18,6 +18,8 @@ public class DeskInteractable : MonoBehaviour,IInteractable
 
     public Collider2D Collider { get; private set; }
 
+    public BedInteractable bed;
+
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
@@ -60,6 +62,7 @@ public class DeskInteractable : MonoBehaviour,IInteractable
     //提交后的交互 ： 写作业
     private IEnumerator AfterSubmitPhoto()
     {
+        bed.canFinish = true;
         string s1 = "书桌";
         string s2 = "今天没什么事了，写写作业吧";
         string[] strings1 = {s1};
