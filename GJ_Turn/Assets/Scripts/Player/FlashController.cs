@@ -37,6 +37,7 @@ public class FlashController : MonoBehaviour
             else
                 col.enabled = false;
         }
+        EnergyUI.Instance.ChangeEnergy(batteryCnt);
     }
 
     private void Update()
@@ -83,6 +84,7 @@ public class FlashController : MonoBehaviour
             StartCoroutine(Dazzle());
             batteryCnt--;
             dazzleTimer = 0.4f;
+            EnergyUI.Instance.ChangeEnergy(batteryCnt);
         }
         List<GameObject> embodieds = new List<GameObject>();
         foreach (GameObject target in fadeTargets)

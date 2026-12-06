@@ -107,7 +107,8 @@ public class ItemInBackPack : MonoBehaviour
     }
     public void SumbmitAction()
     {
-        Debug.Log("这是电池专用函数");
+        PlayerController.Instance.GetComponentInChildren<FlashController>().batteryCnt = 3;
+        EnergyUI.Instance.ChangeEnergy(3);
     }
 
 }
