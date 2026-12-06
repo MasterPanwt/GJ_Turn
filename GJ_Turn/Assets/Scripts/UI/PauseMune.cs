@@ -37,6 +37,7 @@ public class PauseMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))  //其他界面是退出对应界面
         {
+            
             if(BackPackManager.Instance.backPackPanel.activeInHierarchy)
             {
                 BackPackManager.Instance.CloseBackPack();
@@ -49,11 +50,16 @@ public class PauseMenu : MonoBehaviour
             {
                 CollectManager.Instance.OpenIntroPanel();
             }
-            else if(!isPause)
+            else 
             {
-                PauseGame();
-                isPause = true;
+                if(!isPause)
+                {
+                    PauseGame();
+                    isPause = true;
+                }
+                
             }
+            
         }
     }
 
