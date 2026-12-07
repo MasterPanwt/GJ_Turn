@@ -1068,7 +1068,7 @@ MonoBehaviour:
   Text:
   - "\uFF08\u6620\u7740\u4F60\u6734\u7D20\u7684\u6837\u5B50\uFF09"
   - "\u660E\u660E\u5E73\u65F6\u90FD\u907F\u514D\u7167\u955C\u5B50"
-  - "\u4E3A\u4EC0\u4E48\u6211\u7684\u623F\u95F4\u91CC\u4F1A\u6709\u4E00\u9762\u5168\u8EAB\u955C\u5462\u4F1A\u6709\u4E00\u9762\u5168\u8EAB\u955C\u5462"
+  - "\u4E3A\u4EC0\u4E48\u6211\u7684\u623F\u95F4\u91CC\u4F1A\u6709\u4E00\u9762\u5168\u8EAB\u955C\u5462"
 --- !u!1001 &905695152
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1629,7 +1629,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b1b8e8a70ea6e8144b83409adb7cbb8b, type: 3}
---- !u!43 &1625515720
+--- !u!43 &1708031863
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
