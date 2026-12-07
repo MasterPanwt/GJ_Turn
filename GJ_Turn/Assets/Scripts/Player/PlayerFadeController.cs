@@ -117,6 +117,7 @@ public class PlayerFadeController : MonoBehaviour
 
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
+        ResetPlayer();
         if (isFirstLoadScene)
         {
             isFirstLoadScene = false;
