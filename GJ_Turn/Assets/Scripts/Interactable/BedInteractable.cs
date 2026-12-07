@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
+using UnityEngine.UI;
 
 /*
 1. 判断当前是否获得通关道具
@@ -30,7 +31,44 @@ public class BedInteractable : MonoBehaviour, IInteractable
 
     public AudioClip wakeUpClip;
     public AudioClip bedSleepClip;
+
+    private int n = 0 ; //记录已经切换几次场景了
     public bool canFinish = false;
+    [Header("达成通过条件前的内容")]
+    /*这是原来的内容，麻烦写到对应控制台处-_-
+    string s1 = "床";
+        string s2 = "主角";
+        string s3 = "(强大的吸引力)";
+        string s4 = "就躺一下......?";
+        string s5 = "不行不行！(ﾟДﾟ;≡;ﾟДﾟ)";
+        string s6 = "现在倒下可就再也起不来了！";
+        string[] strings1 = {s1,s2,s2,s2};
+        string[] strings2 = {s3,s4, s5, s6};
+    */
+
+    [SerializeField] public string[] name1; 
+    [SerializeField] public string[] text1; 
+    [Header("达成通过条件时的内容")]
+    /*
+    //string s1 = "床";
+        string s2 = "主角";
+        string s3 = "果然我还是最适合睡觉呀( ˘ω˘ )";
+        string s4 = "喜欢躺床上真是对不起，闹钟大人放过我吧(╥_╥)";
+        string[] strings1 = {s2};
+        string[] strings2 = {s3};
+        string[] strings3 = {s4};
+    */
+    [SerializeField] public string[] name2; 
+    [SerializeField] public string[] text2;
+
+    [Header("1到2起床对话框内容")]
+    [SerializeField] public string[] name3; 
+    [SerializeField] public string[] text3;
+
+    [Header("2到3起床对话框内容")]
+    [SerializeField] public string[] name4; 
+    [SerializeField] public string[] text4;
+
 
     public void Awake()
     {
@@ -59,15 +97,17 @@ public class BedInteractable : MonoBehaviour, IInteractable
         */
 
         //bool canFinish = false;
+        /*
         foreach(GameObject backPackItem in BackPackUI.Instance.backPackItems)
         {
-            /*
+            
             if(keyGameObjectName == backPackItem.name)
             {
                 canFinish = true;
             }
-            */
+            
         }
+        */
         if(canFinish)
         {
             StartCoroutine(FinishedCoroutine());
@@ -80,15 +120,9 @@ public class BedInteractable : MonoBehaviour, IInteractable
     private IEnumerator FinishedCoroutine()
     {
         canFinish = false;
-        //string s1 = "床";
-        string s2 = "主角";
-        string s3 = "果然我还是最适合睡觉呀( ˘ω˘ )";
-        string s4 = "喜欢躺床上真是对不起，闹钟大人放过我吧(╥_╥)";
-        string[] strings1 = {s2};
-        string[] strings2 = {s3};
-        string[] strings3 = {s4};
+        
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(name1, text3, name1.Length)
         );
         //上床音效占位
         AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
@@ -99,27 +133,37 @@ public class BedInteractable : MonoBehaviour, IInteractable
         (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
         AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
+        switch(n)
+        {
+            case 0 : //由1切到2
+            yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(name3, text3, name3.Length)
+            );
+            //初始虚化值占位 51
+            Debug.Log("切换到turn2");
+            n++; 
+            break;
+            case 1 : //由2切到3
+            yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(name4, text4, name4.Length)
+            );
+            //初始虚化值占位 75
+            Debug.Log("切换到turn3");
+
+            break;
+        }
 
 
         //起床对话框
-        yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings3, 1)
-        );
+        
 
     }
     private IEnumerator UnFinishedCoroutine()
     {
-        string s1 = "床";
-        string s2 = "主角";
-        string s3 = "(强大的吸引力)";
-        string s4 = "就躺一下......?";
-        string s5 = "不行不行！(ﾟДﾟ;≡;ﾟДﾟ)";
-        string s6 = "现在倒下可就再也起不来了！";
-        string[] strings1 = {s1,s2,s2,s2};
-        string[] strings2 = {s3,s4, s5, s6};
+        
         //没收集到道具对话框
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 4)
+            DialogueBox.Instance.SetDialogueBox(name1, text3, name1.Length)
         );
     }
 

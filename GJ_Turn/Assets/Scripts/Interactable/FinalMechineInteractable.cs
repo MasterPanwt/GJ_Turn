@@ -43,6 +43,8 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     [SerializeField] public string[] Name4; 
     [SerializeField] public string[] Text4;
 
+    private int n = 0 ;//记录以及提交了几件物品
+
     public void Start()
     {
         Collider = GetComponent<Collider2D>();
@@ -57,8 +59,17 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
             
             isFirst = false;
         }
+        switch (n)
+        {
+            case 0 :
+            StartCoroutine(Dialogue1()); 
+            break;
+            case 1 :
+            BackPackManager.Instance.SubmitItem("familyPhoto" ,Interact2 );
+            break;
+        }
 
-        StartCoroutine(Dialogue1()); 
+        
     }
 
     private IEnumerator Dialogue1()
@@ -70,6 +81,7 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     public void Interact1()
     {
         StartCoroutine(Dialogue2());
+        n++;
     }
 
     private IEnumerator Dialogue2()
