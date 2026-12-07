@@ -15,9 +15,23 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
 	3.3亮屏
 	3.4对话框提示困了想睡觉
     */
-    [SerializeField] string[] Names { get; }
-    [SerializeField] string[] Texts { get; }
+    [Header("初见日记")]
+    [SerializeField] string[] Name0;
+    [SerializeField] string[] Text0;
 
+    [Header("第一页日记")]
+    [SerializeField] string[] Name1;
+    [SerializeField] string[] Text1;
+
+    [Header("第二页日记")]
+    [SerializeField] string[] Name2;
+    [SerializeField] string[] Text2;
+
+    [Header("第三页日记")]
+    [SerializeField] string[] Name3;
+    [SerializeField] string[] Text3;
+
+    
     public Collider2D Collider { get; private set; }
 
     private bool isFirst ;
@@ -90,22 +104,14 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
     }
     private IEnumerator DialogueCoroutine1()
     {
-        string s1 = "日记本";
-        string s3 = "你使用了第一页日记";
-        string[] strings1 = {s1};
-        string[] strings2 = {s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(Name1, Text1, Name1.Length)
         );
     }
     private IEnumerator DialogueCoroutine2()
     {
-        string s1 = "日记本";
-        string s3 = "你使用了第二页日记";
-        string[] strings1 = {s1};
-        string[] strings2 = {s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(Name2, Text2, Name2.Length)
         );
     }
     private IEnumerator DialogueCoroutine3()
@@ -116,20 +122,16 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
         string[] strings2 = {s3};
 
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(Name3, Text3, Name3.Length)
         );
 
-        ScreenEffectManager.Instance.BlackscreenText("困了想睡觉", 1, 1 , 1, 1, 1);
+        ScreenEffectManager.Instance.BlackscreenText("翻看着自己的日记，不知不觉中就困了下来", 1, 1 , 1, 1, 1);
     }
 
     private IEnumerator FirstDialogue()
     {
-        string s1 = "日记本";
-        string s3 = "这是你写的日记，但是好像缺了点什么";
-        string[] strings1 = {s1};
-        string[] strings2 = {s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(Name0, Text0, Name0.Length)
         );
     }
 }

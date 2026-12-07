@@ -11,6 +11,16 @@ public class File_XHInteractable : MonoBehaviour,IInteractable
 {
     public Collider2D Collider { get; private set; }
 
+    [Header("初见")]
+    [SerializeField] string[] Name0;
+    [SerializeField] string[] Text0;
+
+    [Header("成功")]
+    [SerializeField] string[] Name1;
+    [SerializeField] string[] Text1;
+
+    private bool isFirst = true;
+
     //掉落的日记页
     public GameObject diaryPage;
     public void Awake()
@@ -21,9 +31,23 @@ public class File_XHInteractable : MonoBehaviour,IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
+        if (isFirst)
+        {
+            StartCoroutine(FirstDialogue());
+            isFirst = false;
+        }
+        else
+        {
+            DecodePanelManager.Instance.StartDecode("0721", Test);
+        }
         
-        DecodePanelManager.Instance.StartDecode("0721" ,Test );
-        
+    }
+
+    private IEnumerator FirstDialogue()
+    {
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(Name0, Text0, Name0.Length)
+        );
     }
     public void Test()
     {
@@ -33,13 +57,10 @@ public class File_XHInteractable : MonoBehaviour,IInteractable
     //密码正确
     private IEnumerator DecodeTrue()
     {
-        string s1 = "日记页";
-        string s3 = "文件夹里翻出了小学作文、中学奖状、以及一页日记";
-        string[] strings1 = {s1};
-        string[] strings2 = {s3};
+        
         //没收集到道具对话框
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(Name1, Text1, Name1.Length)
         );
         diaryPage.SetActive(true);
         Destroy(gameObject);
