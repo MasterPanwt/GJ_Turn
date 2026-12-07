@@ -66,9 +66,9 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
     private IEnumerator WithoutLadderDialogue() //没有梯子
     {
         string name_1 = "主角";
-        string Text_2 = "好、好高";
-        string Text_3 = "对不起没长到2m高(T_T)";
-        string Text_4 = "看来是不搬个梯子来就不行了";
+        string Text_2 = "上层。。好、好高";
+        string Text_3 = "没有梯子就够不到吗。。。";
+        string Text_4 = "没长到2m高(T_T)真是对不起";
         string[] strings1 = {name_1,name_1,name_1};
         string[] strings2 = {Text_2,Text_3,Text_4};
         yield return StartCoroutine(
