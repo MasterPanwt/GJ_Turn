@@ -170,6 +170,7 @@ public class FlashController : MonoBehaviour
 
     public void ResetFlash()
     {
+        isFlashPicked = false;
         isFlashOn = false;
         batteryCnt = 0;
         EnergyUI.Instance.ChangeEnergy(batteryCnt);
