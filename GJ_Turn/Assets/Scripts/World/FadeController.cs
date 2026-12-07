@@ -73,8 +73,15 @@ public class FadeController : MonoBehaviour
             }
             if (progress > lastProgress && !fadeSource.isPlaying)
             {
-                fadeSource.time = (fadeSource.clip.length - fullduration) + fullduration * progress;
-                fadeSource.Play();
+                if (progress == 1f)
+                {
+                    fadeSource.Stop();
+                }
+                else
+                {
+                    fadeSource.time = (fadeSource.clip.length - fullduration) + fullduration * progress;
+                    fadeSource.Play();
+                }
             }
             else if (progress < lastProgress && fadeSource.isPlaying)
             {
