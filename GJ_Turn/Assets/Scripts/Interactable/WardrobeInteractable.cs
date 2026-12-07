@@ -105,10 +105,10 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
         
         yield return new WaitForSecondsRealtime(5);
         //画面更新函数占位
-        string s1 = "衣柜";
+        string s1 = "主角";
         string s2 = "居然真的在上面";
         string s3 = "运气真——不对，我的推理能力真是令人感到恐惧。。。";
-        string[] strings1 = {s1};
+        string[] strings1 = {s1, s1};
         string[] strings2 = {s2, s3};
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
