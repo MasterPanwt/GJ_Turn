@@ -47,6 +47,7 @@ public class DecodePanelManager : MonoBehaviour
         DecodePanel.SetActive(true);
         
     }
+    /*和暂停界面冲突了
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.Escape))
@@ -54,6 +55,7 @@ public class DecodePanelManager : MonoBehaviour
             CloseDecodePanel();
         }
     }
+    */
 
     //检查密码是否正确
     private bool CheckPassword()

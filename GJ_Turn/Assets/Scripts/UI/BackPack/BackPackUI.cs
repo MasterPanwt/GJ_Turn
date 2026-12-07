@@ -27,6 +27,7 @@ public class BackPackUI : MonoBehaviour
     }
 
 
+
     //遍历位置然后找到空位(测试成功)
     private GameObject GetIcon()
     {
@@ -76,4 +77,13 @@ public class BackPackUI : MonoBehaviour
         }
     }
 
+    public void ClearBackPack()
+    {
+        for(int i = 5 ; i >= 0 ; i --) //得从后向前清除不然会出bug
+        {
+            GameObject backPackIcon =  backPackItems[i];
+            backPackIcon.GetComponent<ItemInBackPack>().canDestory = true;
+            backPackIcon.GetComponent<ItemInBackPack>().OutBackPack();
+        }
+    }
 }
