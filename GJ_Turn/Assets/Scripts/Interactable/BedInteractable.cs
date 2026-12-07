@@ -81,8 +81,9 @@ public class BedInteractable : MonoBehaviour, IInteractable
     {
         canFinish = false;
         string s1 = "床";
-        string s3 = "好困呀，睡一觉吧";
-        string s4 = "起床了";
+        string s2 = "主角";
+        string s3 = "果然我还是最适合睡觉呀( ˘ω˘ )";
+        string s4 = "喜欢躺床上真是对不起";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         string[] strings3 = {s4};
@@ -109,9 +110,13 @@ public class BedInteractable : MonoBehaviour, IInteractable
     private IEnumerator UnFinishedCoroutine()
     {
         string s1 = "床";
-        string s3 = "你似乎还有很多事没做";
-        string[] strings1 = {s1};
-        string[] strings2 = {s3};
+        string s2 = "主角";
+        string s3 = "(强大的吸引力)";
+        string s4 = "就躺一下......?";
+        string s5 = "不行不行！(ﾟДﾟ;≡;ﾟДﾟ)";
+        string s6 = "现在倒下可就再也起不来了！";
+        string[] strings1 = {s1,s2,s2,s2};
+        string[] strings2 = {s3,s4, s5, s6};
         //没收集到道具对话框
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
