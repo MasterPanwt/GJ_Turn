@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,6 +28,7 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     }
     public void Interact(PlayerInteractor player)
     {
+        StartCoroutine(InteractCoroutine0());
         switch(n)
         {
             case 0 :
@@ -58,10 +60,20 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
         StartCoroutine(InteractCoroutine3());
         n ++;
     }
+    private IEnumerator InteractCoroutine0()
+    {
+        string s1 = "(谜题)";
+        string s2 = "(似乎是小时候玩的，不知为何出现在这里)";
+        string[] strings1 = { s1 };
+        string[] strings2 = { s2 };
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+        );
+    }
     private IEnumerator InteractCoroutine1()
     {
-        string s1 = "谜题盒";
-        string s3 = "放入了第一块碎片";
+        string s1 = "主角";
+        string s3 = "这一块是这么摆吗？";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         yield return StartCoroutine(
@@ -71,7 +83,7 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     private IEnumerator InteractCoroutine2()
     {
         string s1 = "谜题盒";
-        string s3 = "放入了第二块碎片";
+        string s3 = "这一块放这来着？";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
         yield return StartCoroutine(
@@ -81,7 +93,7 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
     private IEnumerator InteractCoroutine3()
     {
         string s1 = "谜题盒";
-        string s3 = "放入了第三块碎片";
+        string s3 = "这样应该没问题吧？";
         string[] strings1 = {s1};
         string[] strings2 = {s3};
 
@@ -89,8 +101,18 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
 
-        ScreenEffectManager.Instance.BlackscreenText("解了一会密", 1, 2 , 1, 3, 4);
+        ScreenEffectManager.Instance.BlackscreenText("不知不觉就玩了一段时间小时候玩的的谜题...", 1, 2 , 1, 3, 4);
 
+        yield return new WaitForSecondsRealtime(5f);
+        string s2 = "主角";
+        string s4 = "回过神来，谜题怎么不见了？Σ(°Д°;";
+        string s5 = "应该不是我大手大脚弄丢了吧？！";
+        string s6 = "就算是我也做不出这种事情哦！！！";
+        string[] strings3 = { s2, s2, s2 };
+        string[] strings4 = { s4, s5, s6 };
+        yield return StartCoroutine(
+           DialogueBox.Instance.SetDialogueBox(strings3, strings4, 3)
+       );
         gameObject.SetActive(false);
         key.SetActive(true);
     }

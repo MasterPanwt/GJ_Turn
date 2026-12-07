@@ -47,10 +47,12 @@ public class BackPackManager : MonoBehaviour
             }
             
         }
+        /*和暂停判断冲突了
         if(Input.GetKeyDown(KeyCode.Escape))
         {
             CloseBackPack();
         }
+        */
     }
 
     public void BackPackBotton()
@@ -93,7 +95,6 @@ public class BackPackManager : MonoBehaviour
         {
             OpenBackPack();  //打开背包
         }
-        
     }
 
 }
