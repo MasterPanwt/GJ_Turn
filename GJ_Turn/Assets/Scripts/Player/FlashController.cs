@@ -172,6 +172,7 @@ public class FlashController : MonoBehaviour
     {
         isFlashOn = false;
         batteryCnt = 0;
+        EnergyUI.Instance.ChangeEnergy(batteryCnt);
         dazzleTimer = 0f;
         flashAngle = 180f;
         currentFlashAngle = 180f;
