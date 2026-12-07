@@ -139,7 +139,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
             yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(name3, text3, name3.Length)
             );
-            //初始虚化值占位 51
+            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(51);
             Debug.Log("切换到turn2");
             n++; 
             break;
@@ -147,7 +147,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
             yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(name4, text4, name4.Length)
             );
-            //初始虚化值占位 75
+            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(75);
             Debug.Log("切换到turn3");
 
             break;

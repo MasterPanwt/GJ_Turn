@@ -109,6 +109,11 @@ public class PlayerFadeController : MonoBehaviour
         SceneManager.sceneLoaded -= ResetPlayerAfterScene;
     }
 
+    public void SetFadeNum(int val)
+    {
+        fadeProgress = val / 100f;
+    }
+
     public void ResetPlayer()
     {
         fadeNum = 0;
