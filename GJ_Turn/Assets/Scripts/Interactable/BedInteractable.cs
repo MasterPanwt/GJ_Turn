@@ -122,7 +122,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         canFinish = false;
         
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(name1, text3, name1.Length)
+            DialogueBox.Instance.SetDialogueBox(name2, text2, name2.Length)
         );
         //上床音效占位
         AudioSourcePool.Instance.PlaySound(bedSleepClip,AudioSourcePool.SfxId.BedSleep , 4 ,true);
@@ -163,7 +163,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         
         //没收集到道具对话框
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(name1, text3, name1.Length)
+            DialogueBox.Instance.SetDialogueBox(name1, text1, name1.Length)
         );
     }
 
