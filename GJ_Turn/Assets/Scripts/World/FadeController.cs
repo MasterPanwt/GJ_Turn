@@ -41,11 +41,21 @@ public class FadeController : MonoBehaviour
             Debug.LogError($"[{name}] 没有 SpriteRenderer", this);
             this.enabled = false; 
         }
-        fadeSource = GetComponent<AudioSource>();
+        if (fadeType != FadeType.CantDefade)
+        {
+            fadeSource = GetComponent<AudioSource>();
+        }
     }
 
     private void Start()
     {
+        if (fadeType != FadeType.CantDefade)
+        {
+            if (fadeSource.isPlaying)
+            {
+                fadeSource.Stop();
+            }
+        }
         playerController = PlayerController.Instance;
         player = playerController.gameObject;
         flashController = playerController.GetComponentInChildren<FlashController>();
@@ -55,20 +65,23 @@ public class FadeController : MonoBehaviour
 
     private void Update()
     {
-        if (progress == 1f && fadeSource.isPlaying)
+        if (fadeType != FadeType.CantDefade)
         {
-            fadeSource.Stop();
+            if (progress == 1f && fadeSource.isPlaying)
+            {
+                fadeSource.Stop();
+            }
+            if (progress > lastProgress && !fadeSource.isPlaying)
+            {
+                fadeSource.time = (fadeSource.clip.length - fullduration) + fullduration * progress;
+                fadeSource.Play();
+            }
+            else if (progress < lastProgress && fadeSource.isPlaying)
+            {
+                fadeSource.Stop();
+            }
+            lastProgress = progress;
         }
-        if (progress > lastProgress && !fadeSource.isPlaying)
-        {
-            fadeSource.time = (fadeSource.clip.length - fullduration) + fullduration * progress;
-            fadeSource.Play();
-        }
-        else if (progress < lastProgress && fadeSource.isPlaying)
-        {
-            fadeSource.Stop();
-        }
-        lastProgress = progress;
     }
 
     private void OnDestroy()
