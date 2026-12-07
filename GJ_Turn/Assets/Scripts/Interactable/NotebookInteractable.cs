@@ -24,11 +24,12 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
 
     private int n ;
 
-    public GameObject bed; //睡觉的床的出口拖入
+    public BedInteractable bed; //睡觉的床的出口
 
     public void Awake()
     {
-        gameObject.layer = LayerMask.NameToLayer("Interactable");
+        bed = FindFirstObjectByType<BedInteractable>();
+        //gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
         isFirst = true;
         n = 0; //这是判断提交了几次

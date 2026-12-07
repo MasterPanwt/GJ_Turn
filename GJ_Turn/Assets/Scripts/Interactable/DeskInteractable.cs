@@ -51,26 +51,29 @@ public class DeskInteractable : MonoBehaviour,IInteractable
     //如果没有交互过，就说还有些事没做
     private IEnumerator WithoutKnowPhotoDialogue() //不知道全家福的事
     {
-        string s1 = "书桌";
-        string s2 = "我以前这时候都是在写作业";
-        string[] strings1 = {s1};
-        string[] strings2 = {s2};
+
+        string s1 = "主角";
+        string s2 = "先去看一眼全家福吧，再开始写作业吧";
+        string s3 = "绝对不是想偷懒！";
+        string[] strings1 = { s1, s1 };
+        string[] strings2 = { s2, s3 };
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
     }
     //提交后的交互 ： 写作业
     private IEnumerator AfterSubmitPhoto()
     {
         bed.canFinish = true;
-        string s1 = "书桌";
-        string s2 = "今天没什么事了，写写作业吧";
-        string[] strings1 = {s1};
-        string[] strings2 = {s2};
+        string s1 = "主角";
+        string s2 = "作业。。不得不做了吗";
+        string s3 = "可恶！！！";
+        string[] strings1 = {s1, s1};
+        string[] strings2 = {s2, s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
-        ScreenEffectManager.Instance.BlackscreenText("写了一段时间作业", 1, 1 , 1, 1, 1);
+        ScreenEffectManager.Instance.BlackscreenText("在书桌上度过了并不快乐的一段时间", 1, 1 , 1, 1, 1);
         yield return new WaitForSecondsRealtime(4);        
     }
 
@@ -78,12 +81,13 @@ public class DeskInteractable : MonoBehaviour,IInteractable
 
     private IEnumerator BeforeSubmitPhoto()
     {
-        string s1 = "书桌";
-        string s2 = "全家福不见了，我还是先去找找全家福吧";
-        string[] strings1 = {s1};
-        string[] strings2 = {s2};
+        string s1 = "主角";
+        string s2 = "先去找到全家福，再开始写作业吧";
+        string s3 = "怎么可能是想偷懒？！";
+        string[] strings1 = {s1, s1};
+        string[] strings2 = {s2, s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
 
 

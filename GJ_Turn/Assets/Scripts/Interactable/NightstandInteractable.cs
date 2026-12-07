@@ -63,12 +63,18 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
 
     private IEnumerator WithoutPhotoDialogue()
     {
-        string s1 = "床头柜";
-        string s2 = "全家福不见了";
-        string[] strings1 = {s1};
-        string[] strings2 = {s2};
+        string s1 = "主角";
+        string s2 = "全家福不见了？！";
+        string s3 = "我弄丢的吗？我吗？";
+        string s4= "对不起对不起对不起对不起对不起……";
+        string s5 = "不对！明明上次进来的时候还在的呀！";
+        string s6 = "大概6个月前？父母还没开始长期出差的时候？";
+        string s7 = "。。。";
+        string s8 = "说不定他们走的时候放到衣柜上面的那一层了";
+        string[] strings1 = {s1,s1,s1,s1,s1,s1,s1};
+        string[] strings2 = {s2,s3,s4,s5,s6,s7,s8};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 7)
         );
     }
 

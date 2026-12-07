@@ -65,10 +65,10 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
     }
     private IEnumerator WithoutLadderDialogue() //没有梯子
     {
-        string name_1 = "书柜";
-        string Text_2 = "上面有个储物箱，全家福会在里面吗";
-        string Text_3 = "有点高呢，没有梯子就上不去";
-        string Text_4 = "梯子好像在储物间";
+        string name_1 = "主角";
+        string Text_2 = "好、好高";
+        string Text_3 = "对不起没长到2m高(T_T)";
+        string Text_4 = "看来是不搬个梯子来就不行了";
         string[] strings1 = {name_1,name_1,name_1};
         string[] strings2 = {Text_2,Text_3,Text_4};
         yield return StartCoroutine(
@@ -101,16 +101,17 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
             - 对话框显示相应文本->
             - 再黑屏一次位移到地面，梯子留在原地。
         */
-        ScreenEffectManager.Instance.BlackscreenText("爬上梯子翻找了一番", 1, 1 , 1, 1, 1);
+        ScreenEffectManager.Instance.BlackscreenText("爬上梯子努力翻找了一番...", 1, 1 , 1, 1, 1);
         
         yield return new WaitForSecondsRealtime(5);
         //画面更新函数占位
         string s1 = "衣柜";
-        string s2 = "果然在上面呢";
+        string s2 = "居然真的在上面";
+        string s3 = "运气真——不对，我的推理能力真是令人感到恐惧。。。";
         string[] strings1 = {s1};
-        string[] strings2 = {s2};
+        string[] strings2 = {s2, s3};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
         familyPhoto.SetActive(true);
     }
