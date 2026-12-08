@@ -48,7 +48,7 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     public void Start()
     {
         Collider = GetComponent<Collider2D>();
-        gameObject.layer = LayerMask.NameToLayer("Interactable");
+        //gameObject.layer = LayerMask.NameToLayer("Interactable");
     }
 
     public void Interact(PlayerInteractor player)
