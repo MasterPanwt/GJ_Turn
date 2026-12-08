@@ -20,12 +20,32 @@ public class BackPackUI : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        CloneItem(); //开局先克隆一下
     }
     void Start()
     {
         SwapItem();
+        
     }
-
+/* 测试克隆的按键
+    void Update()
+    {
+        
+        if(Input.GetKeyDown(KeyCode.C))
+        {
+            CloneItem(); //克隆
+        }
+        
+        if(Input.GetKeyDown(KeyCode.R))
+        {
+            ResetBackPackItem() ; //填入数据
+        }
+        if(Input.GetKeyDown(KeyCode.L))
+        {
+            ClearBackPack(); //清空背包
+        }
+    }
+*/
 
 
     //遍历位置然后找到空位(测试成功)
@@ -77,6 +97,50 @@ public class BackPackUI : MonoBehaviour
         }
     }
 
+    public GameObject[] backPackItemsClone = new GameObject[6]; //克隆6个新空位
+
+    public void CloneItem()
+    {
+        if(backPackItemsClone != null)//删除上次克隆物品
+        {
+            foreach (GameObject temp in backPackItemsClone)
+            {
+                Destroy(temp);
+            }
+        }
+        for(int i = 0 ; i < 6 ; i++) //开始克隆
+        {
+            backPackItemsClone[i] = GameObject.Instantiate(backPackItems[i]);
+            backPackItemsClone[i].name = backPackItems[i].name ; //将名字统一
+        }
+        foreach (GameObject temp in backPackItemsClone)
+        {
+            temp.SetActive(false);
+        }
+    }
+
+    public void ResetBackPackItem()
+    {
+        for(int i = 0 ; i < 6 ; i++)
+        {
+            if(backPackItemsClone[i].name != "GameObjectImage(Clone)")
+            {
+                //这个和普通物品不一样放入
+                ItemInBackPack item = backPackItemsClone[i].GetComponent<ItemInBackPack>();
+                GameObject back = GetIcon(); //获取空格
+                ItemInBackPack myBackPackItem = back.GetComponent<ItemInBackPack>(); //获取空格上的空格脚本
+                //编辑空格脚本数据
+                myBackPackItem.sprite = item.sprite; 
+                myBackPackItem.data = item.data;
+                myBackPackItem.name = item.name;
+                myBackPackItem.canDestory = item.canDestory;
+                //是否摧毁保持默认，可能有 bug（已修
+                //myBackPackItem.canDestory = _canDestory;
+                //将空格的图片换成物品的
+                back.GetComponent<Image>().sprite = item.sprite;
+            }
+        }
+    }
     public void ClearBackPack()
     {
         for(int i = 5 ; i >= 0 ; i --) //得从后向前清除不然会出bug
