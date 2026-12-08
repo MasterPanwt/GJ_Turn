@@ -74,7 +74,16 @@ public class DeskInteractable : MonoBehaviour,IInteractable
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 2)
         );
         ScreenEffectManager.Instance.BlackscreenText("在书桌上度过了并不快乐的一段时间", 1, 1 , 1, 1, 1);
-        yield return new WaitForSecondsRealtime(4);        
+        yield return new WaitForSecondsRealtime(4);
+
+        string s4 = "主角";
+        string s5 = "好累好困好想睡";
+        string s6 = "今天就学到这吧，该上床睡觉了";
+        string[] strings3 = { s3, s3 };
+        string[] strings4 = { s5, s6 };
+        yield return StartCoroutine(
+            DialogueBox.Instance.SetDialogueBox(strings3, strings4, 2)
+        );
     }
 
 

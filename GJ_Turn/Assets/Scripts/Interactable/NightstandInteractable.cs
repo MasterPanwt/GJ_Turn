@@ -46,6 +46,7 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
 
             if(!haveFamilyPhoto)
             {
+
                 StartCoroutine(WithoutPhotoDialogue()); //背包没全家福就提示去找
             }
             else
@@ -71,10 +72,11 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
         string s6 = "大概6个月前？父母还没开始长期出差的时候？";
         string s7 = "。。。";
         string s8 = "说不定他们走的时候放到衣柜上面的那一层了";
-        string[] strings1 = {s1,s1,s1,s1,s1,s1,s1};
-        string[] strings2 = {s2,s3,s4,s5,s6,s7,s8};
+        string s9 = "找到了之后就吧全家福摆起来吧";
+        string[] strings1 = {s1,s1,s1,s1,s1,s1,s1,s1};
+        string[] strings2 = {s2,s3,s4,s5,s6,s7,s8,s9};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 7)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 8)
         );
     }
 
@@ -92,7 +94,7 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
         );
-        ScreenEffectManager.Instance.BlackscreenText("将全家福挂上去", 1, 1 , 1, 1, 1);
+        ScreenEffectManager.Instance.BlackscreenText("左左右右微调了很多次之后放弃追求完美摆放了", 1, 1 , 1, 1, 1);
         yield return new WaitForSecondsRealtime(4);
 
         //视角拉进占位
@@ -105,11 +107,13 @@ public class NightstandInteractable : MonoBehaviour,IInteractable
     private IEnumerator HavePhotoDialogue()
     {
         string s1 = "全家福";
-        string s2 = "总算是把全家福挂上了，感觉好像做了一堆没什么意义的事情";
-        string[] strings1 = {s1};
-        string[] strings2 = {s2};
+        string s2 = "把全家福摆上了";
+        string s3 = "那接下来。。。";
+        string s4 = "只能写作业了吧(;_;)";
+        string[] strings1 = {s1, s1, s1};
+        string[] strings2 = {s2, s3, s4};
         yield return StartCoroutine(
-            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 1)
+            DialogueBox.Instance.SetDialogueBox(strings1, strings2, 3)
         );
         photo.SetActive(true);
     }

@@ -138,18 +138,18 @@ public class BedInteractable : MonoBehaviour, IInteractable
         switch(n)
         {
             case 0 : //由1切到2
+            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(51);
             yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(name3, text3, name3.Length)
             );
-            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(51);
             Debug.Log("切换到turn2");
             n++; 
             break;
             case 1 : //由2切到3
+            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(75);
             yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(name4, text4, name4.Length)
             );
-            PlayerController.Instance.GetComponentInChildren<PlayerFadeController>().SetFadeNum(75);
             Debug.Log("切换到turn3");
 
             break;

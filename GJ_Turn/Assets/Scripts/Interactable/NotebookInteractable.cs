@@ -31,7 +31,11 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
     [SerializeField] string[] Name3;
     [SerializeField] string[] Text3;
 
-    
+    [Header("看完日记")]
+    [SerializeField] string[] Name4;
+    [SerializeField] string[] Text4;
+
+
     public Collider2D Collider { get; private set; }
 
     private bool isFirst ;
@@ -128,6 +132,12 @@ public class NotebookInteractable : MonoBehaviour , IInteractable
         );
 
         ScreenEffectManager.Instance.BlackscreenText("翻看着自己的日记，不知不觉中就困了下来", 1, 1 , 1, 1, 1);
+
+        yield return new WaitForSeconds(5f);
+
+        yield return StartCoroutine(
+           DialogueBox.Instance.SetDialogueBox(Name4, Text4, Name4.Length)
+       );
     }
 
     private IEnumerator FirstDialogue()

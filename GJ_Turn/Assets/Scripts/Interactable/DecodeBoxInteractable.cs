@@ -103,7 +103,7 @@ public class DecodeBoxInteractable : MonoBehaviour, IInteractable
 
         ScreenEffectManager.Instance.BlackscreenText("不知不觉就玩了一段时间小时候玩的的谜题...", 1, 2 , 1, 3, 4);
 
-        yield return new WaitForSecondsRealtime(5f);
+        yield return new WaitForSeconds(5f);
         string s2 = "主角";
         string s4 = "回过神来，谜题怎么不见了？Σ(°Д°;";
         string s5 = "应该不是我大手大脚弄丢了吧？！";
