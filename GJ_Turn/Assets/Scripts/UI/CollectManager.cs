@@ -15,6 +15,7 @@ public class CollectManager : MonoBehaviour
     public GameObject collections ; 
     public TMP_Text collectionIntroText;
     public TMP_Text turns_text;
+    public GameObject player;
 
     public GameObject introPanel;
     private bool isOpen = false;
@@ -36,6 +37,8 @@ public class CollectManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         NextImage();
         introPanel.SetActive(false);
+        player = GameObject.FindGameObjectWithTag("Player");
+
     }
 
     void Update()
@@ -62,11 +65,15 @@ public class CollectManager : MonoBehaviour
         if(!isOpen)
         {
             introPanel.SetActive(true);
+            if(player != null)player.GetComponent<PlayerController>().canMove = false;
+
             Time.timeScale = 0f;
         }
         else
         {
             introPanel.SetActive(false);
+            if(player != null)player.GetComponent<PlayerController>().canMove = true;
+
             Time.timeScale = 1f;
 
         }

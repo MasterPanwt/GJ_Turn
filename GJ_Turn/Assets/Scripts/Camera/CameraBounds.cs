@@ -38,26 +38,36 @@ public class CameraBounds : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        float CameraX;
-        float CameraY;
-        if (left > right) //防止边界太小导致bug
+        if(playerTransform != null)
         {
-            CameraX = _Coll.bounds.center.x;
+            float CameraX;
+            float CameraY;
+            if (left > right) //防止边界太小导致bug
+            {
+                CameraX = _Coll.bounds.center.x;
+            }
+            else
+            {
+                CameraX = Mathf.Clamp(playerTransform.position.x, left, right); //判断摄像机要到的位置
+            }
+            if (down > up)
+            {
+                CameraY = _Coll.bounds.center.y;
+            }
+            else
+            {
+                CameraY = Mathf.Clamp(playerTransform.position.y, down, up);
+            }
+            
+            transform.position = new Vector3 (CameraX, CameraY, transform.position.z);
         }
         else
         {
-            CameraX = Mathf.Clamp(playerTransform.position.x, left, right); //判断摄像机要到的位置
+            // if(GameObject.FindWithTag("Player").transform != null)
+            // {
+            //     playerTransform = GameObject.FindWithTag("Player").transform;
+            // }
         }
-        if (down > up)
-        {
-            CameraY = _Coll.bounds.center.y;
-        }
-        else
-        {
-            CameraY = Mathf.Clamp(playerTransform.position.y, down, up);
-        }
-        
-        transform.position = new Vector3 (CameraX, CameraY, transform.position.z);
         
     }
 }
