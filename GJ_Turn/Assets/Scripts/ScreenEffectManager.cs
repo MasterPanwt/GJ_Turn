@@ -47,7 +47,14 @@ public class ScreenEffectManager : MonoBehaviour
         SetShakeOffset(new Vector2(0f, 0f));
         SetText("AnoSaki");
         SetTextAlpha(0f);
-        pi = PlayerController.Instance.GetComponentInChildren<PlayerInteractor>();
+    }
+
+    private void Update()
+    {
+        if (pi == null && PlayerController.Instance != null)
+        {
+            pi = PlayerController.Instance.GetComponentInChildren<PlayerInteractor>();
+        }
     }
 
     private void OnDestroy()
@@ -174,8 +181,11 @@ public class ScreenEffectManager : MonoBehaviour
 
     private IEnumerator BlackscreenTextRoutine(string val, float screenInTime, float textInTime, float duration, float textOutTime, float screenOutTime)
     {
-        PlayerController.Instance.canMove = false;
-        pi.canInteract = false;
+        if (pi != null)
+        {
+            PlayerController.Instance.canMove = false;
+            pi.canInteract = false;
+        }
         SetText(val);
         SetColor(Color.black);
         if (screenInTime <= 0f)
@@ -209,13 +219,19 @@ public class ScreenEffectManager : MonoBehaviour
         if (screenOutTime <= 0f)
         {
             SetFade(0f);
-            PlayerController.Instance.canMove = true;
-            pi.canInteract = true;
+            if (pi != null)
+            {
+                PlayerController.Instance.canMove = true;
+                pi.canInteract = true;
+            }
             yield break;
         }
         yield return FadeTransRoutine(0f, screenOutTime);
-        PlayerController.Instance.canMove = true;
-        pi.canInteract = true;
+        if (pi != null)
+        {
+            PlayerController.Instance.canMove = true;
+            pi.canInteract = true;
+        }
     }
 
     public CoroutineWaiter ScreenFadeTrans(Color col, float to, float duration)
