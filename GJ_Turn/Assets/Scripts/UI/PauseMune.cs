@@ -83,6 +83,10 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f; 
         isPause = false;
 
+        // 销毁所有 DontDestroyOnLoad 对象
+        DestroyAllPersistentObjects();
+
+
         //加载场景名
         SceneManager.LoadScene(firstTurnSceneName);
 
@@ -115,7 +119,28 @@ public class PauseMenu : MonoBehaviour
     {
         isPause = false;
         Time.timeScale = 1f;
+        // 销毁所有 DontDestroyOnLoad 对象
+        DestroyAllPersistentObjects();
         SceneManager.LoadScene(mainMune);
         CloseAllPanel ();
+    }
+    //回到主菜单时删除所有数据
+    private static void DestroyAllPersistentObjects()
+    {
+        // 创建一个临时物体，把它设为 DontDestroyOnLoad 场景的根，
+        // 然后遍历它下面的所有子物体销毁
+        var temp = new GameObject("TempPersistentRoot");
+        DontDestroyOnLoad(temp);
+
+        var persistentScene = temp.scene;
+        var roots = persistentScene.GetRootGameObjects();
+
+        foreach (var go in roots)
+        {
+            if (go != temp) // 别把临时物体自己删了
+                Object.Destroy(go);
+        }
+
+        Object.Destroy(temp);
     }
 }
