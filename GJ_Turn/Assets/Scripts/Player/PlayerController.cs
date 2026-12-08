@@ -104,18 +104,18 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator PlayerDieRoutine()
     {
+        isDead = true;
+        canMove = false;
         SceneLoader.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
         yield return new WaitForSeconds(1f);
         onPlayerDie?.Invoke();
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2f);
         isDead = false;
         canMove = true;
     }
 
     public void PlayerDie()
     {
-        isDead = true;
-        canMove = false;
         StartCoroutine(PlayerDieRoutine());
     }
 

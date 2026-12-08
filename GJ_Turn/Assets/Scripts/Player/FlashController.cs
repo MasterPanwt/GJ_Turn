@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class FlashController : MonoBehaviour
 {
     public bool isFlashPicked = false;
+    private bool isFlashPickedOri = false;
     public bool isFlashOn = false;
     public int batteryCnt = 0;
+    private int batteryCntOri;
     private float dazzleTimer = 0f;
     public UnityEvent onDazzle;
     private float flashAngle = 180f;
@@ -168,14 +171,33 @@ public class FlashController : MonoBehaviour
         flash.volumeIntensity = 0f;
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += ResetFlashAfterScene;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= ResetFlashAfterScene;
+    }
+
     public void ResetFlash()
     {
-        isFlashPicked = false;
+        isFlashPicked = isFlashPickedOri;
         isFlashOn = false;
-        batteryCnt = 0;
+        batteryCnt = batteryCntOri;
         EnergyUI.Instance.ChangeEnergy(batteryCnt);
         dazzleTimer = 0f;
         flashAngle = 180f;
         currentFlashAngle = 180f;
+    }
+
+    public void ResetFlashAfterScene(Scene scene, LoadSceneMode mode)
+    {
+        if (!PlayerController.Instance.isDead)
+        {
+            isFlashPickedOri = isFlashPicked;
+            batteryCntOri = batteryCnt;
+        }
     }
 }

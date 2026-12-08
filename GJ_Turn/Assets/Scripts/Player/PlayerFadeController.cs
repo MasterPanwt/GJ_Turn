@@ -116,13 +116,36 @@ public class PlayerFadeController : MonoBehaviour
 
     public void ResetPlayer()
     {
-        fadeNum = 0;
-        fadeProgress = 0f;
+        if (SceneManager.GetActiveScene().name == "Turn(1)")
+        {
+            fadeNum = 0;
+            fadeProgress = 0f;
+        }
+        else if (SceneManager.GetActiveScene().name == "Turn(2)")
+        {
+            fadeNum = 51;
+            fadeProgress = 0.51f;
+        }
+        else if (SceneManager.GetActiveScene().name == "Turn(3)")
+        {
+            fadeNum = 75;
+            fadeProgress = 0.75f;
+        }
+        else
+        {
+            fadeNum = 0;
+            fadeProgress = 0f;
+        }
     }
 
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
         ResetPlayer();
+        // ±³°ü»ØËÝ´ý×ö
+        //if (PlayerController.Instance.isDead && SceneManager.GetActiveScene().name != "Turn(3)")
+        //{
+        //    BackPackUI.Instance.ClearBackPack();
+        //}
         if (isFirstLoadScene)
         {
             isFirstLoadScene = false;
