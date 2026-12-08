@@ -22,12 +22,14 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
     private bool haveLadder = false; //有梯子
 
     public GameObject familyPhoto;
+    public GameObject ladder;
 
     public void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
         Collider = GetComponent<Collider2D>();
         familyPhoto.SetActive(false);
+        ladder.SetActive(false);
     }
 
     public void Interact(PlayerInteractor player)
@@ -104,6 +106,7 @@ public class WardrobeInteractable : MonoBehaviour,IInteractable
         ScreenEffectManager.Instance.BlackscreenText("爬上梯子努力翻找了一番...", 1, 1 , 1, 1, 1);
         
         yield return new WaitForSecondsRealtime(5);
+        ladder.SetActive(true);
         //画面更新函数占位
         string s1 = "主角";
         string s2 = "居然真的在上面";
