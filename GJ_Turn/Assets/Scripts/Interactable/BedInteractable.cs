@@ -111,6 +111,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
         if(canFinish)
         {
             StartCoroutine(FinishedCoroutine());
+            //同步更新ui
+            CollectManager.Instance.NextImage();
         }
         else
         {

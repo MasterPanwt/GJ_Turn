@@ -1555,7 +1555,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\u5F00\u53D1\u8005\u540D\u5355\nC10UDS:\t\t \u7A0B\u5E8F\u517C\u7B56\u5212\ndys:
-    \t\t\t \u7A0B\u5E8F\n\u7EDD\u671B\u7684\u6307\u5357\uFF1A\t\u7F8E\u672F\u517C\u7B56\u5212\n\u55B5\u545C\uFF1A\t\t\u7A0B\u5E8F"
+    \t\t\t \u7A0B\u5E8F\n\u5C0F\u7F8A\uFF1A\t\t\u7F8E\u672F\u517C\u7B56\u5212\n\u55B5\u545C\uFF1A\t\t\u7A0B\u5E8F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8791fa4e0c5994a4490ebe6c34cfbf52, type: 2}
   m_sharedMaterial: {fileID: -5738321416403381655, guid: 8791fa4e0c5994a4490ebe6c34cfbf52, type: 2}
