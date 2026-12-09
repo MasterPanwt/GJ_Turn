@@ -72,6 +72,7 @@ public class BackPackManager : MonoBehaviour
     {
         IntroPanel.SetActive(false);
         backPackPanel.SetActive(true);
+        PlayerController.Instance.canMove = false;
         Time.timeScale = 0f;
     }
 
@@ -79,6 +80,7 @@ public class BackPackManager : MonoBehaviour
     public void CloseBackPack()
     {
         backPackPanel.SetActive(false);
+        PlayerController.Instance.canMove = true;
         Time.timeScale = 1f;
     }
     

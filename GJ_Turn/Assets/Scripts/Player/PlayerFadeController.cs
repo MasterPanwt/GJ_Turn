@@ -46,7 +46,7 @@ public class PlayerFadeController : MonoBehaviour
         ScreenEffectManager.Instance.SetEdgeWidth(fadeNum < 45 ? fadeProgress * 0.15f / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f * 0.15f / 2.5f, 0.5f * 0.15f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress * 0.15f));
         ScreenEffectManager.Instance.SetEdgeIntensity(fadeNum < 45 ? fadeProgress * 0.15f / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f * 0.15f / 2.5f, 0.5f * 0.15f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress * 0.15f));
         ui.XHZ_Image.fillAmount = fadeProgress;
-        tinnitusSource.volume = fadeNum < 45 ? fadeProgress / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f / 2.5f, 0.5f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress);
+        tinnitusSource.volume = fadeNum < 45 ? fadeProgress / 2.5f / 2f : (fadeNum <= 50 ? Mathf.Lerp(0.45f / 2.5f, 0.5f, (fadeProgress - 0.45f) / 0.05f) / 2f : fadeProgress / 2f);
     }
 
     private void LateUpdate()
@@ -118,37 +118,34 @@ public class PlayerFadeController : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Turn(1)")
         {
-            fadeNum = 0;
-            fadeProgress = 0f;
+            SetFadeNum(0);
         }
         else if (SceneManager.GetActiveScene().name == "Turn(2)")
         {
-            fadeNum = 51;
-            fadeProgress = 0.51f;
+            SetFadeNum(51);
         }
         else if (SceneManager.GetActiveScene().name == "Turn(3)")
         {
-            fadeNum = 75;
-            fadeProgress = 0.75f;
+            SetFadeNum(75);
         }
         else
         {
-            fadeNum = 0;
-            fadeProgress = 0f;
+            SetFadeNum(0);
         }
     }
 
     public void ResetPlayerAfterScene(Scene scene, LoadSceneMode mode)
     {
         ResetPlayer();
-        // ±³°ü»ØËÝ´ý×ö
-        //if (PlayerController.Instance.isDead && SceneManager.GetActiveScene().name != "Turn(3)")
-        //{
-        //    BackPackUI.Instance.ClearBackPack();
-        //}
-        //??????
-        BackPackUI.Instance.ClearBackPack();
-        BackPackUI.Instance.ResetBackPackItem();
+        if (PlayerController.Instance.isDead)
+        {
+            BackPackUI.Instance.ClearBackPack();
+            BackPackUI.Instance.ResetBackPackItem();
+        }
+        else
+        {
+            BackPackUI.Instance.CloneItem();
+        }
         if (isFirstLoadScene)
         {
             isFirstLoadScene = false;

@@ -110,7 +110,7 @@ public class BackPackUI : MonoBehaviour
         }
         for(int i = 0 ; i < 6 ; i++) //开始克隆
         {
-            backPackItemsClone[i] = GameObject.Instantiate(backPackItems[i]);
+            backPackItemsClone[i] = GameObject.Instantiate(backPackItems[i], backPackItems[i].transform.parent);
             backPackItemsClone[i].name = backPackItems[i].name ; //将名字统一
         }
         foreach (GameObject temp in backPackItemsClone)
