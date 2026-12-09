@@ -155,6 +155,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
             break;
         }
 
+        BackPackUI.Instance.CloneItem(); //克隆物品
+
 
         //起床对话框
         

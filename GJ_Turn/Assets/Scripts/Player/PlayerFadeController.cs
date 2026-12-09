@@ -146,6 +146,9 @@ public class PlayerFadeController : MonoBehaviour
         //{
         //    BackPackUI.Instance.ClearBackPack();
         //}
+        //??????
+        BackPackUI.Instance.ClearBackPack();
+        BackPackUI.Instance.ResetBackPackItem();
         if (isFirstLoadScene)
         {
             isFirstLoadScene = false;
