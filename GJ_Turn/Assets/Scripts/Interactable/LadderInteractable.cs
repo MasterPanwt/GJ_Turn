@@ -46,6 +46,6 @@ public class LadderInteractable : MonoBehaviour,IInteractable
         yield return StartCoroutine(
             DialogueBox.Instance.SetDialogueBox(Name2, Text2, Name2.Length)
         );
-        BackPackUI.Instance.SetItem(this.gameObject , false); 
+        BackPackUI.Instance.SetItem(this.gameObject); 
     }
 }

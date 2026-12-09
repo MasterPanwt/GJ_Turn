@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+
 using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 public class DialogueBox : MonoBehaviour
 {
     public static DialogueBox Instance {get ;private set;}
@@ -24,6 +26,7 @@ public class DialogueBox : MonoBehaviour
 
     // 是否正在对话
     private bool isDialogue = false;
+    private bool isMenu;
 
     private void Awake()
     {
@@ -35,15 +38,20 @@ public class DialogueBox : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        DontDestroyOnLoad(gameObject);
-        
     }
     private void Start()
     {
         // 游戏开始时隐藏对话框
         dialoguePanel.SetActive(false);
         player = GameObject.FindGameObjectWithTag("Player");
-
+        if(SceneManager.GetActiveScene().name == "Menu")
+        {
+            isMenu = true;
+        }
+        if(!isMenu)
+        {
+            DontDestroyOnLoad(gameObject); //菜单得对话框才要删除
+        }
     }
 
     private IEnumerator WaitForClick()
