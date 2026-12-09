@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4031939891847463100}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 9d441fe7e0b257a4fb46d03563135b83, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemName: 
-  Data: "\u7535\u6C60\uFF1A\u53EF\u4EE5\u7ED9\u624B\u7535\u7B52\u4F9B\u7535"
+  Data: "\u7535\u6C60,\u53EF\u4EE5\u7ED9\u624B\u7535\u7B52\u4F9B\u7535"
   sprite: {fileID: 0}
 --- !u!114 &1373406273936345164
 MonoBehaviour:
@@ -162,10 +162,18 @@ MonoBehaviour:
   audioPool: {fileID: 0}
   clipPick: {fileID: 8300000, guid: e925920a98c89f44e9373a17023288df, type: 3}
   NameHasBattery:
-  - "\u7535\u6C60"
+  - "\u4E3B\u89D2"
+  - "\u4E3B\u89D2"
   TextHasBattery:
-  - "\u53EF\u4EE5\u7ED9\u624B\u7535\u7B52\u4F9B\u7535 \u62FE\u53D6\u8FDB\u80CC\u5305"
+  - "\u597D\u8036\uFF01\u53C8\u662F\u7535\u6C60"
+  - "\u4F46\u6211\u771F\u7684\u4E0D\u60F3\u8981\u518D\u7528\u5230\u4E86(>_<)"
   NameNoBattery:
-  - "\u7535\u6C60"
+  - "\uFF08\u63D0\u793A\uFF09"
+  - "\uFF08\u63D0\u793A\uFF09"
+  - "\uFF08\u63D0\u793A\uFF09"
+  - "\u4E3B\u89D2"
   TextNoBattery:
-  - "\u53EF\u4EE5\u7ED9\u624B\u7535\u7B52\u4F9B\u7535 \u5DF2\u5145\u7535"
+  - "\uFF08\u53EF\u4EE5\u7528\u4E8E\u624B\u7535\u7B52q\u952E\u7206\u95EA\u7684\u7535\u6C60\uFF09"
+  - "\uFF08\u4E00\u8282\u7535\u6C60\u53EF\u4EE5\u63D0\u4F9B\u4E09\u6B21\u7206\u95EA\u673A\u4F1A\uFF0C\u5BF9\u73A9\u5076\u578B\u602A\u7269\u6709\u6548\uFF09"
+  - "\uFF08\u82E5\u6709\u591A\u4F59\u7684\u7535\u6C60\uFF0C\u53EF\u4EE5\u5728\u80CC\u5305\u4E2D\u4F7F\u7528\uFF09"
+  - "\u7535\u6C60\u3002\u3002\u3002\u603B\u4F1A\u6709\u7528\u7684\u5427"

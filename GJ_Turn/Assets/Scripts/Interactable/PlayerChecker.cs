@@ -20,6 +20,7 @@ public class PlayerChecker : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        ScreenEffectManager.Instance.ScreenShake(0.05f, 0.02f, 0.1f);
         if (doorInteractable.isClosed) { doorInteractable.Interact(player); }
         doorInteractable.Interact(player);
         doorEnemy.gameObject.SetActive(true);

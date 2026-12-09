@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Menu/Menu.unity
+    guid: b0848e5d12136134da17ab7a06e500bf
+  - enabled: 1
     path: Assets/Scenes/House/Turn(1).unity
     guid: 08f93c1accc79e74d8ee78da607c23d9
   - enabled: 1
@@ -17,7 +20,4 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/House/TurnEnd.unity
     guid: 0b8cf07ee9266764e9b7f08b990e9547
-  - enabled: 1
-    path: Assets/Scenes/Menu/Menu.unity
-    guid: b0848e5d12136134da17ab7a06e500bf
   m_configObjects: {}
