@@ -187,5 +187,42 @@ public class AudioSourcePool : MonoBehaviour
         // 播放结束后，将播放器归还对象池
         StartCoroutine(ReturnAfterPlay(source, playTime));
     }
+    public void PlaySound(AudioClip clip, SfxId id , float _delayTime)
+    {
+        StartCoroutine(PlaySoundIEnumerator(clip , id,_delayTime));
+    }
+
+
+    public IEnumerator PlaySoundIEnumerator(AudioClip clip, SfxId id , float _delayTime)
+    {
+        // 从对象池获取一个空闲播放器
+        AudioSource source = GetAudioSource();
+
+        // 设置音频输出混音组
+        if (id < SfxId.SFXend)
+        {
+            source.outputAudioMixerGroup = SFXGroup;
+        }
+        else
+        {
+            source.outputAudioMixerGroup = UIGroup;
+        }
+        yield return new WaitForSeconds(_delayTime);
+        // 设置要播放的音频资源
+        source.clip = clip;
+
+        // 启用播放器
+        source.gameObject.SetActive(true);
+        
+
+        // 播放音效
+        source.Play();
+
+        // 计算音效实际播放时间
+        float playTime = clip.length;
+
+        // 播放结束后，将播放器归还对象池
+        StartCoroutine(ReturnAfterPlay(source, playTime));
+    }
 
 }

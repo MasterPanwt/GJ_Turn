@@ -48,7 +48,7 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     public void Start()
     {
         Collider = GetComponent<Collider2D>();
-        gameObject.layer = LayerMask.NameToLayer("Interactable");
+        //gameObject.layer = LayerMask.NameToLayer("Interactable");
     }
 
     public void Interact(PlayerInteractor player)
@@ -98,10 +98,11 @@ public class FinalMechineInteractable : MonoBehaviour,IInteractable
     private IEnumerator Dialogue3()
     {
         yield return DialogueBox.Instance.SetDialogueBox(Name3,Text3,Name3.Length);
-        //- 渐白屏->
+        //- 渐白屏->有bug
         //yield return ScreenEffectManager.Instance.ScreenFlash(1, 2,2);
+
         // - 屏幕恢复+起床音频+对话框
-        AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
+        AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp,4);
 	    // - 转到最后一个场景->
         SceneLoader.Instance.TransitionToScene(LastRoom, 4 , Name4 ,Text4);
     }

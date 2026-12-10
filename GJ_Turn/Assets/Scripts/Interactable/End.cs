@@ -17,7 +17,7 @@ public class End : MonoBehaviour,IInteractable
     void Awake()
     {
         gameObject.layer = LayerMask.NameToLayer("Interactable");
-        //Collider = GetComponent<Collider2D>();
+        Collider = GetComponent<Collider2D>();
     }
 
 
