@@ -53,7 +53,7 @@ public class DeskInteractable : MonoBehaviour,IInteractable
     {
 
         string s1 = "主角";
-        string s2 = "先去看一眼全家福吧，再开始写作业吧";
+        string s2 = "先去看一眼父母房间的全家福给我充充能量，再开始写作业吧";
         string s3 = "绝对不是想偷懒！";
         string[] strings1 = { s1, s1 };
         string[] strings2 = { s2, s3 };
