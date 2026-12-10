@@ -23,6 +23,8 @@ public class FlashController : MonoBehaviour
     private LayerMask obstacleMask;
     private int interactableMask;
     [SerializeField] private AudioClip flashBurstClip;
+    [SerializeField] private AudioClip flashOnClip;
+    [SerializeField] private AudioClip flashOffClip;
 
     private void Awake()
     {
@@ -59,7 +61,16 @@ public class FlashController : MonoBehaviour
             isFlashPicked = tmp;
             if (isFlashPicked)
             {
-                isFlashOn = !isFlashOn;
+                if (isFlashOn)
+                {
+                    AudioSourcePool.Instance.PlaySound(flashOffClip, AudioSourcePool.SfxId.FlashOff);
+                    isFlashOn = false;
+                }
+                else
+                {
+                    AudioSourcePool.Instance.PlaySound(flashOnClip, AudioSourcePool.SfxId.FlashOn);
+                    isFlashOn = true;
+                }
             }
             else
             {

@@ -25,7 +25,6 @@ public class PlayerFadeController : MonoBehaviour
         pc = GetComponent<PlayerController>();
         pi = GetComponentInChildren<PlayerInteractor>();
         ui = HUDManager.Instance.GetComponentInChildren<XuHuaZhiUI>();
-        tinnitusPlayer.PlaySound(tinnitusClip);
     }
 
     private void Update()
@@ -151,6 +150,10 @@ public class PlayerFadeController : MonoBehaviour
             isFirstLoadScene = false;
             return;
         }
+    }
+
+    public void PlayTinnitus()
+    {
         tinnitusPlayer.PlaySound(tinnitusClip);
     }
 }

@@ -56,12 +56,12 @@ AudioSource:
   m_GameObject: {fileID: 853932437712871961}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  OutputAudioMixerGroup: {fileID: -343998194653514054, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 9fee1f5dce7e77547a0812893d651c8b, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -438,6 +438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6739f68f5950c42469f2a0ab861acf5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFlashPicked: 0
   isFlashOn: 0
   batteryCnt: 0
   onDazzle:
@@ -446,6 +447,8 @@ MonoBehaviour:
   flash: {fileID: 7747959399714169522}
   spotlight: {fileID: 2981423872320524541}
   flashBurstClip: {fileID: 8300000, guid: 1451a107e426ff2479a3e242a2cf07e6, type: 3}
+  flashOnClip: {fileID: 8300000, guid: 5634ce38d0c669e478e6397be3707e65, type: 3}
+  flashOffClip: {fileID: 8300000, guid: ad502da378b7fb24888fb43d60b5909a, type: 3}
 --- !u!1 &2106288232330705781
 GameObject:
   m_ObjectHideFlags: 0

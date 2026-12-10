@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 /*
 1. 判断当前是否获得通关道具
@@ -68,6 +69,8 @@ public class BedInteractable : MonoBehaviour, IInteractable
     [Header("2到3起床对话框内容")]
     [SerializeField] public string[] name4; 
     [SerializeField] public string[] text4;
+
+    public UnityEvent onAlarm;
 
 
     public void Awake()
@@ -134,6 +137,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine
         (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
+        onAlarm?.Invoke();
         AudioSourcePool.Instance.PlaySound(wakeUpClip,AudioSourcePool.SfxId.WakeUp);
         switch(n)
         {
