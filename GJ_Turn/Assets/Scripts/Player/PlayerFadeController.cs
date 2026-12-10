@@ -140,6 +140,7 @@ public class PlayerFadeController : MonoBehaviour
         {
             BackPackUI.Instance.ClearBackPack();
             BackPackUI.Instance.ResetBackPackItem();
+            PlayTinnitus();
         }
         else
         {
