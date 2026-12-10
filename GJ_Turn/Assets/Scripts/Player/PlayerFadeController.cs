@@ -39,7 +39,7 @@ public class PlayerFadeController : MonoBehaviour
             }
             if (fc.tag == "SpecialFadeObject" && fc.progress < 1f)
             {
-                ChangeFadeProgress(Time.deltaTime / 2.4f);
+                ChangeFadeProgress(Time.deltaTime / 4f);
             }
         }
         ScreenEffectManager.Instance.SetEdgeWidth(fadeNum < 45 ? fadeProgress * 0.15f / 2.5f : (fadeNum <= 50 ? Mathf.Lerp(0.45f * 0.15f / 2.5f, 0.5f * 0.15f, (fadeProgress - 0.45f) / 0.05f) : fadeProgress * 0.15f));
