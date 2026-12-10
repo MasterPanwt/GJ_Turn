@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 //这个脚本要挂在可以被拾取的物体上，用于记录这个物品在背包的状态，

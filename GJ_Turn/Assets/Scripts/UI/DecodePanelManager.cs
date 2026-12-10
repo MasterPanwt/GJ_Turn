@@ -90,7 +90,10 @@ public class DecodePanelManager : MonoBehaviour
     {
         if(CheckPassword()) //密码正确
         {
-            this.gameObject.SetActive(false);
+            inputPassword = "";//清空密码
+            showPassWord.text = inputPassword;
+            DecodePanel.SetActive(false);
+            CheckPanel.SetActive(false);
             OnConfirmFun.Invoke(); //激活函数
         }
         else //密码错误
