@@ -3,7 +3,14 @@ guid: 803169a0520f33a4abd8cc706d080ae3
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - BGM: {instanceID: 0}
+  - room_tone: {fileID: 8300000, guid: 38820360571ce0748813e19fdb88fbc5, type: 3}
+  - Afternoon_of_tea_clip: {fileID: 8300000, guid: 1f68498d14c46b0478204bc90e67dcca, type: 3}
+  - audioPool: {instanceID: 0}
+  - clipOpen: {instanceID: 0}
+  - clipClose: {instanceID: 0}
+  - globalLight: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
