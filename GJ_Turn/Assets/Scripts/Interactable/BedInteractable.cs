@@ -134,6 +134,7 @@ public class BedInteractable : MonoBehaviour, IInteractable
         //Debug.Log(SceneManager.GetActiveScene().buildIndex + 1);
         //Debug.Log(SceneManager.GetSceneByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1).name);
 
+        PlayerController.Instance.canMove = false;
         yield return StartCoroutine(SceneLoader.Instance.TransitionCoroutine
         (GetNextSceneName() , 4)); //获取当前激活场景的下标的下一个场景
         //起床音效占位
