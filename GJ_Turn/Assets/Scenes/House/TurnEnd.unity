@@ -925,7 +925,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!43 &1329844519
+--- !u!43 &1263901427
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1174,19 +1174,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5372454240454099215, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
-      value: 0
+      value: 0.002074689
       objectReference: {fileID: 0}
     - target: {fileID: 5372454240454099215, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
       propertyPath: m_NormalizedViewPortRect.y
-      value: 0
+      value: 0.012612613
       objectReference: {fileID: 0}
     - target: {fileID: 5372454240454099215, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
-      value: 1
+      value: 0.9958507
       objectReference: {fileID: 0}
     - target: {fileID: 5372454240454099215, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
-      value: 1
+      value: 0.972973
       objectReference: {fileID: 0}
     - target: {fileID: 6829002784981393266, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1233,6 +1233,149 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bb88934ff0d1462448ce962d1f18fc8b, type: 3}
+--- !u!1 &1653125288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1653125289}
+  - component: {fileID: 1653125291}
+  - component: {fileID: 1653125290}
+  m_Layer: 0
+  m_Name: SetBGM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1653125289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653125288}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5549600261436179003}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1653125290
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653125288}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1653125291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653125288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692612213317b6647b3a34bf229c00ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  source: {fileID: 1653125290}
+  BGMGroup: {fileID: -5041184022875220282, guid: ac44c22dc4ae132489095cf387da8465, type: 2}
 --- !u!1001 &1989824600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24957,6 +25100,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2168635575320127803}
+  - {fileID: 1653125289}
   m_Father: {fileID: 417611749886297967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &5575133476738728925
@@ -28297,8 +28441,8 @@ MonoBehaviour:
   - {x: 24, y: 5, z: 0}
   - {x: 24, y: -47, z: 0}
   m_ShapePathHash: 0
-  m_Mesh: {fileID: 1329844519}
-  m_InstanceId: 60256
+  m_Mesh: {fileID: 1263901427}
+  m_InstanceId: 179762
   m_LocalBounds:
     m_Center: {x: -5, y: -21, z: 0}
     m_Extent: {x: 29, y: 26, z: 0}
@@ -30319,6 +30463,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   duck: 0
   bright: 0.8
+  BGM: {fileID: 1653125288}
+  room_tone: {fileID: 8300000, guid: 232c23452b2024047b2b7b3952fb7556, type: 3}
+  Afternoon_of_tea_clip: {fileID: 8300000, guid: faf2e49a518c86c42aa6b8b6b5db86c5, type: 3}
   audioPool: {fileID: 0}
   clipOpen: {fileID: 8300000, guid: 5634ce38d0c669e478e6397be3707e65, type: 3}
   clipClose: {fileID: 8300000, guid: ad502da378b7fb24888fb43d60b5909a, type: 3}

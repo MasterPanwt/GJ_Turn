@@ -2,11 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class SwitchInteractable : MonoBehaviour, IInteractable
 {
     [SerializeField]private float duck = 0.1f;//黑暗度
     [SerializeField] private float bright = 1f;//明亮度
+
+    public GameObject BGM;
+    public AudioClip room_tone;
+    public AudioClip Afternoon_of_tea_clip;
 
     public AudioSourcePool audioPool;//音效
     [SerializeField] AudioClip clipOpen;
@@ -35,6 +40,15 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
 
         globalLight = GetComponentInChildren<Light2D>();
         if (globalLight == null) { Debug.LogWarning("没有找到全局光照"); }
+
+        if(SceneManager.GetActiveScene().name == "Turn(1)" || SceneManager.GetActiveScene().name == "TurnEnd" )
+        {
+            BGM.GetComponent<SettingBGM>().PlaySound(Afternoon_of_tea_clip);
+        }
+        else
+        {
+            BGM.GetComponent<SettingBGM>().PlaySound(room_tone);
+        }
     }
     public void Start()
     {
@@ -49,12 +63,14 @@ public class SwitchInteractable : MonoBehaviour, IInteractable
         {
             if (isLightOn)
             {
+                BGM.GetComponent<SettingBGM>().PlaySound(room_tone);
                 audioPool.PlaySound(clipOpen, AudioSourcePool.SfxId.DoorOpen);
                 globalLight.intensity = duck;
                 isLightOn = false;
             }
             else
             {
+                BGM.GetComponent<SettingBGM>().PlaySound(Afternoon_of_tea_clip);
                 audioPool.PlaySound(clipClose, AudioSourcePool.SfxId.DoorLocked);
                 globalLight.intensity = bright;
                 isLightOn = true;
